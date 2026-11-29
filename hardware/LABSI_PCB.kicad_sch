@@ -10,6 +10,547 @@
 		(rev "1.0")
 	)
 	(lib_symbols
+		(symbol "Connector:USB_C_Receptacle_PowerOnly_24P"
+			(pin_names
+				(offset 1.016)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "J"
+				(at 0 16.51 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify bottom)
+				)
+			)
+			(property "Value" "USB_C_Receptacle_PowerOnly_24P"
+				(at 0 13.97 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify bottom)
+				)
+			)
+			(property "Footprint" ""
+				(at 3.81 2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" "https://www.usb.org/sites/default/files/documents/usb_type-c.zip"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "USB Power-Only 24P Type-C Receptacle connector"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "usb universal serial bus type-C power-only charging-only 24P 24C"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "USB*C*Receptacle*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "USB_C_Receptacle_PowerOnly_24P_0_0"
+				(rectangle
+					(start -0.254 -12.7)
+					(end 0.254 -11.684)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start 10.16 7.874)
+					(end 9.144 7.366)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start 10.16 -4.826)
+					(end 9.144 -5.334)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start 10.16 -7.366)
+					(end 9.144 -7.874)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "USB_C_Receptacle_PowerOnly_24P_0_1"
+				(rectangle
+					(start -10.16 12.7)
+					(end 10.16 -12.7)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(polyline
+					(pts
+						(xy -8.89 -1.27) (xy -8.89 6.35)
+					)
+					(stroke
+						(width 0.508)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -7.62 -1.27)
+					(end -6.35 6.35)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(arc
+					(start -7.62 6.35)
+					(mid -6.985 6.9823)
+					(end -6.35 6.35)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(arc
+					(start -7.62 6.35)
+					(mid -6.985 6.9823)
+					(end -6.35 6.35)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(arc
+					(start -8.89 6.35)
+					(mid -6.985 8.2467)
+					(end -5.08 6.35)
+					(stroke
+						(width 0.508)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(arc
+					(start -5.08 -1.27)
+					(mid -6.985 -3.1667)
+					(end -8.89 -1.27)
+					(stroke
+						(width 0.508)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(arc
+					(start -6.35 -1.27)
+					(mid -6.985 -1.9023)
+					(end -7.62 -1.27)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(arc
+					(start -6.35 -1.27)
+					(mid -6.985 -1.9023)
+					(end -7.62 -1.27)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(polyline
+					(pts
+						(xy -5.08 6.35) (xy -5.08 -1.27)
+					)
+					(stroke
+						(width 0.508)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(circle
+					(center -2.54 3.683)
+					(radius 0.635)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(polyline
+					(pts
+						(xy -1.27 6.858) (xy 0 9.398) (xy 1.27 6.858) (xy -1.27 6.858)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 0.508) (xy 2.54 3.048) (xy 2.54 4.318)
+					)
+					(stroke
+						(width 0.508)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 -0.762) (xy -2.54 1.778) (xy -2.54 3.048)
+					)
+					(stroke
+						(width 0.508)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 -3.302) (xy 0 6.858)
+					)
+					(stroke
+						(width 0.508)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(circle
+					(center 0 -3.302)
+					(radius 1.27)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(rectangle
+					(start 1.905 4.318)
+					(end 3.175 5.588)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+			)
+			(symbol "USB_C_Receptacle_PowerOnly_24P_1_1"
+				(pin passive line
+					(at 0 -17.78 90)
+					(length 5.08)
+					(hide yes)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "A1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 15.24 7.62 180)
+					(length 5.08)
+					(hide yes)
+					(name "VBUS"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "A4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at 15.24 -5.08 180)
+					(length 5.08)
+					(name "CC1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "A5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at 15.24 7.62 180)
+					(length 5.08)
+					(name "VBUS"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "A9"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at 0 -17.78 90)
+					(length 5.08)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "A12"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -17.78 90)
+					(length 5.08)
+					(hide yes)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "B1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 15.24 7.62 180)
+					(length 5.08)
+					(hide yes)
+					(name "VBUS"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "B4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at 15.24 -7.62 180)
+					(length 5.08)
+					(name "CC2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "B5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 15.24 7.62 180)
+					(length 5.08)
+					(hide yes)
+					(name "VBUS"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "B9"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -17.78 90)
+					(length 5.08)
+					(hide yes)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "B12"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -7.62 -17.78 90)
+					(length 5.08)
+					(name "SHIELD"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "SH"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "Connector_Generic:Conn_01x02"
 			(pin_names
 				(offset 1.016)
@@ -11554,7 +12095,7 @@
 	)
 	(symbol
 		(lib_id "Mechanical:MountingHole_Pad")
-		(at 261.62 110.49 0)
+		(at 247.65 111.76 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -11565,7 +12106,7 @@
 		(fields_autoplaced yes)
 		(uuid "0a387346-c34f-4629-b9f0-26029b5d4979")
 		(property "Reference" "H5"
-			(at 264.16 107.9499 0)
+			(at 250.19 109.2199 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11576,7 +12117,7 @@
 			)
 		)
 		(property "Value" "MountingHole_Pad"
-			(at 264.16 110.4899 0)
+			(at 250.19 111.7599 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11587,7 +12128,7 @@
 			)
 		)
 		(property "Footprint" "MountingHole:MountingHole_3.2mm_M3_Pad_TopBottom"
-			(at 261.62 110.49 0)
+			(at 247.65 111.76 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11598,7 +12139,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 261.62 110.49 0)
+			(at 247.65 111.76 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11609,7 +12150,7 @@
 			)
 		)
 		(property "Description" "Mounting Hole with connection"
-			(at 261.62 110.49 0)
+			(at 247.65 111.76 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12312,7 +12853,7 @@
 	)
 	(symbol
 		(lib_id "Mechanical:MountingHole_Pad")
-		(at 261.62 80.01 0)
+		(at 247.65 81.28 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -12323,7 +12864,7 @@
 		(fields_autoplaced yes)
 		(uuid "104d0b8b-9c93-4284-a93e-16511d7c51e9")
 		(property "Reference" "H1"
-			(at 264.16 77.4699 0)
+			(at 250.19 78.7399 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12334,7 +12875,7 @@
 			)
 		)
 		(property "Value" "MountingHole_Pad"
-			(at 264.16 80.0099 0)
+			(at 250.19 81.2799 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12345,7 +12886,7 @@
 			)
 		)
 		(property "Footprint" "MountingHole:MountingHole_2.2mm_M2_Pad_TopBottom"
-			(at 261.62 80.01 0)
+			(at 247.65 81.28 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12356,7 +12897,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 261.62 80.01 0)
+			(at 247.65 81.28 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12367,7 +12908,7 @@
 			)
 		)
 		(property "Description" "Mounting Hole with connection"
-			(at 261.62 80.01 0)
+			(at 247.65 81.28 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13442,7 +13983,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 289.56 113.03 0)
+		(at 275.59 114.3 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -13452,7 +13993,7 @@
 		(dnp no)
 		(uuid "29639515-102a-4f0e-9d28-f56f4a658d12")
 		(property "Reference" "#PWR077"
-			(at 289.56 119.38 0)
+			(at 275.59 120.65 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13463,7 +14004,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 289.56 116.586 90)
+			(at 275.59 117.856 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13474,7 +14015,7 @@
 			)
 		)
 		(property "Footprint" "Package_LCC:PLCC-84_29.3x29.3mm_P1.27mm"
-			(at 289.56 113.03 0)
+			(at 275.59 114.3 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13485,7 +14026,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 289.56 113.03 0)
+			(at 275.59 114.3 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13496,7 +14037,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 289.56 113.03 0)
+			(at 275.59 114.3 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15539,7 +16080,7 @@
 	)
 	(symbol
 		(lib_id "Mechanical:MountingHole_Pad")
-		(at 289.56 110.49 0)
+		(at 275.59 111.76 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -15550,7 +16091,7 @@
 		(fields_autoplaced yes)
 		(uuid "4fb25f90-6406-4c97-b402-b7fbf1bdb11c")
 		(property "Reference" "H6"
-			(at 292.1 107.9499 0)
+			(at 278.13 109.2199 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -15561,7 +16102,7 @@
 			)
 		)
 		(property "Value" "MountingHole_Pad"
-			(at 292.1 110.4899 0)
+			(at 278.13 111.7599 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -15572,7 +16113,7 @@
 			)
 		)
 		(property "Footprint" "MountingHole:MountingHole_3.2mm_M3_Pad_TopBottom"
-			(at 289.56 110.49 0)
+			(at 275.59 111.76 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15583,7 +16124,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 289.56 110.49 0)
+			(at 275.59 111.76 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15594,7 +16135,7 @@
 			)
 		)
 		(property "Description" "Mounting Hole with connection"
-			(at 289.56 110.49 0)
+			(at 275.59 111.76 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15618,7 +16159,7 @@
 	)
 	(symbol
 		(lib_id "Mechanical:MountingHole_Pad")
-		(at 289.56 95.25 0)
+		(at 275.59 96.52 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -15629,7 +16170,7 @@
 		(fields_autoplaced yes)
 		(uuid "50e12599-9e51-421c-ac9c-018c3ac8543a")
 		(property "Reference" "H4"
-			(at 292.1 92.7099 0)
+			(at 278.13 93.9799 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -15640,7 +16181,7 @@
 			)
 		)
 		(property "Value" "MountingHole_Pad"
-			(at 292.1 95.2499 0)
+			(at 278.13 96.5199 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -15651,7 +16192,7 @@
 			)
 		)
 		(property "Footprint" "MountingHole:MountingHole_2.2mm_M2_Pad_TopBottom"
-			(at 289.56 95.25 0)
+			(at 275.59 96.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15662,7 +16203,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 289.56 95.25 0)
+			(at 275.59 96.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15673,7 +16214,7 @@
 			)
 		)
 		(property "Description" "Mounting Hole with connection"
-			(at 289.56 95.25 0)
+			(at 275.59 96.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16563,7 +17104,7 @@
 	)
 	(symbol
 		(lib_id "Mechanical:MountingHole_Pad")
-		(at 261.62 95.25 0)
+		(at 247.65 96.52 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -16574,7 +17115,7 @@
 		(fields_autoplaced yes)
 		(uuid "636cffd3-6220-4ef1-923b-8457112b1cd3")
 		(property "Reference" "H3"
-			(at 264.16 92.7099 0)
+			(at 250.19 93.9799 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -16585,7 +17126,7 @@
 			)
 		)
 		(property "Value" "MountingHole_Pad"
-			(at 264.16 95.2499 0)
+			(at 250.19 96.5199 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -16596,7 +17137,7 @@
 			)
 		)
 		(property "Footprint" "MountingHole:MountingHole_2.2mm_M2_Pad_TopBottom"
-			(at 261.62 95.25 0)
+			(at 247.65 96.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16607,7 +17148,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 261.62 95.25 0)
+			(at 247.65 96.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16618,7 +17159,7 @@
 			)
 		)
 		(property "Description" "Mounting Hole with connection"
-			(at 261.62 95.25 0)
+			(at 247.65 96.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17482,7 +18023,7 @@
 	)
 	(symbol
 		(lib_id "Mechanical:MountingHole_Pad")
-		(at 289.56 80.01 0)
+		(at 275.59 81.28 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -17493,7 +18034,7 @@
 		(fields_autoplaced yes)
 		(uuid "75feb14f-d6e8-4b40-82be-798470e6da4d")
 		(property "Reference" "H2"
-			(at 292.1 77.4699 0)
+			(at 278.13 78.7399 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -17504,7 +18045,7 @@
 			)
 		)
 		(property "Value" "MountingHole_Pad"
-			(at 292.1 80.0099 0)
+			(at 278.13 81.2799 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -17515,7 +18056,7 @@
 			)
 		)
 		(property "Footprint" "MountingHole:MountingHole_2.2mm_M2_Pad_TopBottom"
-			(at 289.56 80.01 0)
+			(at 275.59 81.28 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17526,7 +18067,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 289.56 80.01 0)
+			(at 275.59 81.28 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17537,7 +18078,7 @@
 			)
 		)
 		(property "Description" "Mounting Hole with connection"
-			(at 289.56 80.01 0)
+			(at 275.59 81.28 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17718,7 +18259,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 261.62 97.79 0)
+		(at 247.65 99.06 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -17728,7 +18269,7 @@
 		(dnp no)
 		(uuid "7bef4e51-b794-4183-8bd1-7139d5261eb9")
 		(property "Reference" "#PWR062"
-			(at 261.62 104.14 0)
+			(at 247.65 105.41 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17739,7 +18280,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 261.62 101.346 90)
+			(at 247.65 102.616 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -17750,7 +18291,7 @@
 			)
 		)
 		(property "Footprint" "Package_LCC:PLCC-84_29.3x29.3mm_P1.27mm"
-			(at 261.62 97.79 0)
+			(at 247.65 99.06 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17761,7 +18302,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 261.62 97.79 0)
+			(at 247.65 99.06 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17772,7 +18313,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 261.62 97.79 0)
+			(at 247.65 99.06 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17796,7 +18337,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 289.56 97.79 0)
+		(at 275.59 99.06 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -17806,7 +18347,7 @@
 		(dnp no)
 		(uuid "7c82fc38-d3fe-49af-a941-a4589b70c023")
 		(property "Reference" "#PWR075"
-			(at 289.56 104.14 0)
+			(at 275.59 105.41 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17817,7 +18358,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 289.56 101.346 90)
+			(at 275.59 102.616 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -17828,7 +18369,7 @@
 			)
 		)
 		(property "Footprint" "Package_LCC:PLCC-84_29.3x29.3mm_P1.27mm"
-			(at 289.56 97.79 0)
+			(at 275.59 99.06 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17839,7 +18380,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 289.56 97.79 0)
+			(at 275.59 99.06 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17850,7 +18391,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 289.56 97.79 0)
+			(at 275.59 99.06 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20206,7 +20747,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 261.62 82.55 0)
+		(at 247.65 83.82 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -20216,7 +20757,7 @@
 		(dnp no)
 		(uuid "a5e2cd5f-96b9-4333-857a-527ce2c763c5")
 		(property "Reference" "#PWR055"
-			(at 261.62 88.9 0)
+			(at 247.65 90.17 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20227,7 +20768,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 261.62 86.106 90)
+			(at 247.65 87.376 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -20238,7 +20779,7 @@
 			)
 		)
 		(property "Footprint" "Package_LCC:PLCC-84_29.3x29.3mm_P1.27mm"
-			(at 261.62 82.55 0)
+			(at 247.65 83.82 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20249,7 +20790,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 261.62 82.55 0)
+			(at 247.65 83.82 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20260,7 +20801,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 261.62 82.55 0)
+			(at 247.65 83.82 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -21671,6 +22212,113 @@
 		)
 	)
 	(symbol
+		(lib_id "Connector:USB_C_Receptacle_PowerOnly_24P")
+		(at 245.11 175.26 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "bec01b33-aebd-4ffd-a210-2bb43f1bdcb8")
+		(property "Reference" "J1"
+			(at 245.11 157.48 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "USB_C_Receptacle_PowerOnly_24P"
+			(at 245.11 160.02 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Connector_USB:USB_C_Plug_Molex_105444"
+			(at 248.92 172.72 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.usb.org/sites/default/files/documents/usb_type-c.zip"
+			(at 245.11 175.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "USB Power-Only 24P Type-C Receptacle connector"
+			(at 245.11 175.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "A4"
+			(uuid "40f6395f-2b5f-499b-9d5f-00d0c41f1743")
+		)
+		(pin "A1"
+			(uuid "50488e2c-f2c6-4d2d-8a72-44407757e91b")
+		)
+		(pin "B12"
+			(uuid "6ade9bd0-581a-4e35-9b5a-a79b30ab5191")
+		)
+		(pin "B4"
+			(uuid "12b19299-08db-4393-8ea6-6d1bf2af9533")
+		)
+		(pin "A5"
+			(uuid "f081e6d2-a578-4247-873c-81e465f7b933")
+		)
+		(pin "B5"
+			(uuid "115d9b1f-256f-4e5c-9b40-2a06c01a7b7f")
+		)
+		(pin "B1"
+			(uuid "47d23886-8c59-403a-a6b7-2b48af64cb4e")
+		)
+		(pin "A9"
+			(uuid "4c521ec3-2bdb-478d-bee4-1a89b70b5d77")
+		)
+		(pin "SH"
+			(uuid "8bbc0ae8-63d4-498f-a902-843eba88ae4c")
+		)
+		(pin "A12"
+			(uuid "e7ee2d2d-ae05-439b-bb49-9bd7e4602f4d")
+		)
+		(pin "B9"
+			(uuid "d5d63e5e-2ff7-4876-b18b-b98dc0237f9d")
+		)
+		(instances
+			(project "LABSI_PCB"
+				(path "/9742e6f7-2051-4bd9-bfcd-efdee1669568"
+					(reference "J1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Device:R")
 		(at 353.06 121.92 0)
 		(unit 1)
@@ -22938,7 +23586,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 289.56 82.55 0)
+		(at 275.59 83.82 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -22948,7 +23596,7 @@
 		(dnp no)
 		(uuid "d92bf353-a592-43f0-a414-c3d95b4dbb0e")
 		(property "Reference" "#PWR056"
-			(at 289.56 88.9 0)
+			(at 275.59 90.17 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -22959,7 +23607,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 289.56 86.106 90)
+			(at 275.59 87.376 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -22970,7 +23618,7 @@
 			)
 		)
 		(property "Footprint" "Package_LCC:PLCC-84_29.3x29.3mm_P1.27mm"
-			(at 289.56 82.55 0)
+			(at 275.59 83.82 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -22981,7 +23629,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 289.56 82.55 0)
+			(at 275.59 83.82 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -22992,7 +23640,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 289.56 82.55 0)
+			(at 275.59 83.82 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -23581,7 +24229,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 261.62 113.03 0)
+		(at 247.65 114.3 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -23591,7 +24239,7 @@
 		(dnp no)
 		(uuid "e92aaa7d-2b31-43dd-93e9-7fdfffaabe22")
 		(property "Reference" "#PWR076"
-			(at 261.62 119.38 0)
+			(at 247.65 120.65 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -23602,7 +24250,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 261.62 116.586 90)
+			(at 247.65 117.856 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -23613,7 +24261,7 @@
 			)
 		)
 		(property "Footprint" "Package_LCC:PLCC-84_29.3x29.3mm_P1.27mm"
-			(at 261.62 113.03 0)
+			(at 247.65 114.3 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -23624,7 +24272,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 261.62 113.03 0)
+			(at 247.65 114.3 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -23635,7 +24283,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 261.62 113.03 0)
+			(at 247.65 114.3 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)

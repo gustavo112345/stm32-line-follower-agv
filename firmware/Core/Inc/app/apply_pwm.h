@@ -11,6 +11,7 @@
 #include "app/kinematics.h"
 #include "stm32f4xx.h"
 #include "stdint.h"
+#include "math.h"
 
 void apply_pwm(float right_motor_volt, float left_motor_volt, float v_bat);
 

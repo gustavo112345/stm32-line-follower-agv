@@ -21,6 +21,6 @@ enum IR_sensor_array
 	N_SENSORS
 };
 
-float update_line_position(volatile uint16_t *bufferADC);
+float update_line_position(volatile uint16_t *bufferADC, volatile float *normalizedADC);
 
 #endif /* LINE_SENSOR_H_ */

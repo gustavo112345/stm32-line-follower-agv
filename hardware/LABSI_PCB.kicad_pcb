@@ -217,6 +217,12 @@
 		(path "/69fe4869-0f8c-4ce2-a063-891eb31207f0")
 		(sheetname "/")
 		(sheetfile "LABSI_PCB.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -371,6 +377,12 @@
 		(path "/ec10e307-22d4-4c70-990e-def7069edb15")
 		(sheetname "/")
 		(sheetfile "LABSI_PCB.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -524,6 +536,12 @@
 		(path "/4fb25f90-6406-4c97-b402-b7fbf1bdb11c")
 		(sheetname "/")
 		(sheetfile "LABSI_PCB.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1")
+			)
+		)
 		(attr exclude_from_bom)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
@@ -686,6 +704,12 @@
 		(path "/725a6eb7-0f50-4e1f-b649-ec61297fba08")
 		(sheetname "/")
 		(sheetfile "LABSI_PCB.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "3" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -1063,6 +1087,12 @@
 		(path "/4260b963-37e7-44e5-8ec1-011e3bc1280a")
 		(sheetname "/")
 		(sheetfile "LABSI_PCB.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -1216,6 +1246,12 @@
 		(path "/e17e374b-ae44-40d5-91b2-1438422ae33d")
 		(sheetname "/")
 		(sheetfile "LABSI_PCB.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -1369,6 +1405,12 @@
 		(path "/536c2aee-55d0-4a3e-97e9-158f4fa21785")
 		(sheetname "/")
 		(sheetfile "LABSI_PCB.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -1535,6 +1577,12 @@
 		(path "/98194751-cfc0-48c2-ae45-f449129b3c48")
 		(sheetname "/")
 		(sheetfile "LABSI_PCB.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -1739,6 +1787,12 @@
 		(path "/b5414d81-31f8-4ece-8600-e9a12c03b62f")
 		(sheetname "/")
 		(sheetfile "LABSI_PCB.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -1883,6 +1937,12 @@
 		(path "/64c7b2e1-6695-4820-be72-15aa9d437337")
 		(sheetname "/")
 		(sheetfile "LABSI_PCB.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -2137,6 +2197,12 @@
 		(path "/5c03520a-42a6-4949-b8b3-2b2e67c3a228")
 		(sheetname "/")
 		(sheetfile "LABSI_PCB.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -2463,6 +2529,12 @@
 		(path "/2810ea05-e626-463b-ae5d-8da731f9e896")
 		(sheetname "/")
 		(sheetfile "LABSI_PCB.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "2" "1" "3" "4")
+			)
+		)
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -2673,6 +2745,12 @@
 		(path "/2a4d291f-7474-49c5-90bd-25cfb4936c5f")
 		(sheetname "/")
 		(sheetfile "LABSI_PCB.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -2826,6 +2904,12 @@
 		(path "/31e75e98-c498-4b45-a203-0f3bb5a34af7")
 		(sheetname "/")
 		(sheetfile "LABSI_PCB.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2" "3" "4")
+			)
+		)
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -3113,6 +3197,12 @@
 		(path "/48308065-22aa-4733-91e3-841cd02d6edb")
 		(sheetname "/")
 		(sheetfile "LABSI_PCB.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -3266,6 +3356,12 @@
 		(path "/47edd9e3-32b1-4807-8cd8-43a53f14d630")
 		(sheetname "/")
 		(sheetfile "LABSI_PCB.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -3341,6 +3437,445 @@
 		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0603_1608Metric.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+	)
+	(footprint "Connector_USB:USB_C_Plug_Molex_105444"
+		(layer "F.Cu")
+		(uuid "3df7fd3b-55a9-4bee-bb55-d6bfdaaa7da5")
+		(at 204.1 62.235)
+		(descr "Universal Serial Bus (USB) Shielded I/O Plug, Type C, Right Angle, Surface Mount, http://www.molex.com/pdm_docs/sd/1054440001_sd.pdf")
+		(tags "USB Type-C Plug Edge Mount")
+		(property "Reference" "J1"
+			(at 0 2.04 0)
+			(layer "F.SilkS")
+			(uuid "f9e7224c-eb7c-4446-8e41-a0457801653c")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "USB_C_Receptacle_PowerOnly_24P"
+			(at 0 -1.96 0)
+			(layer "F.Fab")
+			(uuid "dc982310-f73c-4720-8dd7-cd2524d9a5a8")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.usb.org/sites/default/files/documents/usb_type-c.zip"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "4053772d-d007-419b-8180-acfd9012542c")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Description" "USB Power-Only 24P Type-C Receptacle connector"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "097768cd-e7a8-43b5-8bce-a3d7adbf668f")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property ki_fp_filters "USB*C*Receptacle*")
+		(path "/bec01b33-aebd-4ffd-a210-2bb43f1bdcb8")
+		(sheetname "/")
+		(sheetfile "LABSI_PCB.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "SH" "A1" "A12" "B1" "B12" "A4" "A9" "B4" "B9" "A5" "B5")
+			)
+		)
+		(attr smd)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_line
+			(start -4.3 1.96)
+			(end -4.3 -1.46)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "F.CrtYd")
+			(uuid "0904de37-26af-496f-980e-4859b937721d")
+		)
+		(fp_line
+			(start 4.3 -1.46)
+			(end -4.3 -1.46)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "F.CrtYd")
+			(uuid "a97ad717-aced-4c4f-86c2-4051eb21335f")
+		)
+		(fp_line
+			(start 4.3 1.96)
+			(end -4.3 1.96)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "F.CrtYd")
+			(uuid "cd679226-e5cd-48df-8c7a-83f6643d2d9c")
+		)
+		(fp_line
+			(start 4.3 1.96)
+			(end 4.3 -1.46)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "F.CrtYd")
+			(uuid "7c909142-f710-4abf-9ab4-d99ec3bc1dae")
+		)
+		(fp_line
+			(start -3.35 0)
+			(end -4.3 0)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "ccc60c2a-9415-436e-8c3b-f4868f05b538")
+		)
+		(fp_line
+			(start -3.05 -0.66)
+			(end -3.05 -0.3)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "3b719c41-6e04-48f0-8c39-3ac12f8e6ab1")
+		)
+		(fp_line
+			(start -2.75 -0.96)
+			(end 2.75 -0.96)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "a6268077-5c5a-4097-8747-d108dfc50f47")
+		)
+		(fp_line
+			(start 3.05 -0.66)
+			(end 3.05 -0.3)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "01a76063-3395-4f10-8d00-0198a5f3e572")
+		)
+		(fp_line
+			(start 3.35 0)
+			(end 4.3 0)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "c69f3f84-5216-4eef-9de4-c10a3eb25998")
+		)
+		(fp_arc
+			(start -3.05 -0.66)
+			(mid -2.962132 -0.872132)
+			(end -2.75 -0.96)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "b3f387c2-76a3-4d7e-9c71-5c917912a2a2")
+		)
+		(fp_arc
+			(start -3.05 -0.3)
+			(mid -3.137868 -0.087868)
+			(end -3.35 0)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "91911401-eb7b-4381-b5fb-74813ed8fd3a")
+		)
+		(fp_arc
+			(start 2.75 -0.96)
+			(mid 2.962132 -0.872132)
+			(end 3.05 -0.66)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "ebed8d4b-5750-4a4c-af3f-aa0c98d4f176")
+		)
+		(fp_arc
+			(start 3.35 0)
+			(mid 3.137868 -0.087868)
+			(end 3.05 -0.3)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "befb4cde-393c-477b-b449-64b26b098e4b")
+		)
+		(fp_text user "PCB Edge"
+			(at 0 -0.96 0)
+			(layer "Dwgs.User")
+			(uuid "38f1b358-a27e-4e9a-993a-8adc301a182b")
+			(effects
+				(font
+					(size 0.5 0.5)
+					(thickness 0.08)
+				)
+			)
+		)
+		(fp_text user "${REFERENCE}"
+			(at 0 2.04 0)
+			(layer "F.Fab")
+			(uuid "c6cbbaf9-d414-46d1-a70a-7075d7db41d9")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.1)
+				)
+			)
+		)
+		(pad "A1" smd roundrect
+			(at -2.75 0.04)
+			(size 0.38 1)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(roundrect_rratio 0.25)
+			(net "Net-(J1-GND-PadA1)")
+			(pinfunction "GND_A1")
+			(pintype "passive")
+			(uuid "90d18019-e441-4f38-968f-c299e9b6ddba")
+		)
+		(pad "A2" smd roundrect
+			(at -2.25 0.04)
+			(size 0.38 1)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(roundrect_rratio 0.25)
+			(uuid "26204889-89fb-4da1-bd64-42290f3fe5bd")
+		)
+		(pad "A3" smd roundrect
+			(at -1.75 0.04)
+			(size 0.38 1)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(roundrect_rratio 0.25)
+			(uuid "22fa55d9-9d1b-4ddc-b1ab-36f2412a0151")
+		)
+		(pad "A4" smd roundrect
+			(at -1.25 0.04)
+			(size 0.38 1)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(roundrect_rratio 0.25)
+			(net "Net-(J1-VBUS-PadA4)")
+			(pinfunction "VBUS_A4")
+			(pintype "passive")
+			(uuid "4408537c-2de4-411e-a92e-b6cc357f56be")
+		)
+		(pad "A5" smd roundrect
+			(at -0.75 0.04)
+			(size 0.38 1)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(roundrect_rratio 0.25)
+			(net "unconnected-(J1-CC1-PadA5)")
+			(pinfunction "CC1_A5")
+			(pintype "bidirectional")
+			(uuid "3b0277ce-2a3b-4828-ab8b-b2b14f1345c7")
+		)
+		(pad "A6" smd roundrect
+			(at -0.25 0.04)
+			(size 0.38 1)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(roundrect_rratio 0.25)
+			(uuid "56d016d0-e77c-4dec-b4d1-597dc9228c91")
+		)
+		(pad "A7" smd roundrect
+			(at 0.25 0.04)
+			(size 0.38 1)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(roundrect_rratio 0.25)
+			(uuid "10a6726c-d21a-4d9b-a4af-37513bfe5eb1")
+		)
+		(pad "A8" smd roundrect
+			(at 0.75 0.04)
+			(size 0.38 1)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(roundrect_rratio 0.25)
+			(uuid "38e3be84-12ce-48e7-89b1-cc8fdc98fd9a")
+		)
+		(pad "A9" smd roundrect
+			(at 1.25 0.04)
+			(size 0.38 1)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(roundrect_rratio 0.25)
+			(net "Net-(J1-VBUS-PadA4)")
+			(pinfunction "VBUS_A9")
+			(pintype "power_in")
+			(uuid "a7c11833-5fff-400b-a776-62d58631a696")
+		)
+		(pad "A10" smd roundrect
+			(at 1.75 0.04)
+			(size 0.38 1)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(roundrect_rratio 0.25)
+			(uuid "432dce23-36d8-4795-95f4-8cd83e2cee43")
+		)
+		(pad "A11" smd roundrect
+			(at 2.25 0.04)
+			(size 0.38 1)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(roundrect_rratio 0.25)
+			(uuid "fb90fdfe-1d2a-4a52-a4bb-1065a489769b")
+		)
+		(pad "A12" smd roundrect
+			(at 2.75 0.04)
+			(size 0.38 1)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(roundrect_rratio 0.25)
+			(net "Net-(J1-GND-PadA1)")
+			(pinfunction "GND_A12")
+			(pintype "power_in")
+			(uuid "6af98736-0284-4b0f-afa9-577fb4874b1b")
+		)
+		(pad "B1" smd roundrect
+			(at 2.75 0.04)
+			(size 0.38 1)
+			(layers "B.Cu" "B.Mask" "B.Paste")
+			(roundrect_rratio 0.25)
+			(net "Net-(J1-GND-PadA1)")
+			(pinfunction "GND_B1")
+			(pintype "passive")
+			(uuid "1c4a3a36-3e25-4ade-97e7-087c180c9d61")
+		)
+		(pad "B2" smd roundrect
+			(at 2.25 0.04)
+			(size 0.38 1)
+			(layers "B.Cu" "B.Mask" "B.Paste")
+			(roundrect_rratio 0.25)
+			(uuid "2ef1b3ae-8f77-4e70-9c54-9a32174f1ea3")
+		)
+		(pad "B3" smd roundrect
+			(at 1.75 0.04)
+			(size 0.38 1)
+			(layers "B.Cu" "B.Mask" "B.Paste")
+			(roundrect_rratio 0.25)
+			(uuid "1609e8a8-f77a-413d-85de-d0658a99a629")
+		)
+		(pad "B4" smd roundrect
+			(at 1.25 0.04)
+			(size 0.38 1)
+			(layers "B.Cu" "B.Mask" "B.Paste")
+			(roundrect_rratio 0.25)
+			(net "Net-(J1-VBUS-PadA4)")
+			(pinfunction "VBUS_B4")
+			(pintype "passive")
+			(uuid "9a8ae2f7-976c-4a31-a9f9-8ba19416aa02")
+		)
+		(pad "B5" smd roundrect
+			(at 0.75 0.04)
+			(size 0.38 1)
+			(layers "B.Cu" "B.Mask" "B.Paste")
+			(roundrect_rratio 0.25)
+			(net "unconnected-(J1-CC2-PadB5)")
+			(pinfunction "CC2_B5")
+			(pintype "bidirectional")
+			(uuid "8712e0bd-c712-45d9-bef7-4a026316747c")
+		)
+		(pad "B8" smd roundrect
+			(at -0.75 0.04)
+			(size 0.38 1)
+			(layers "B.Cu" "B.Mask" "B.Paste")
+			(roundrect_rratio 0.25)
+			(uuid "f58d3b95-042d-4a0c-a451-368f004315ea")
+		)
+		(pad "B9" smd roundrect
+			(at -1.25 0.04)
+			(size 0.38 1)
+			(layers "B.Cu" "B.Mask" "B.Paste")
+			(roundrect_rratio 0.25)
+			(net "Net-(J1-VBUS-PadA4)")
+			(pinfunction "VBUS_B9")
+			(pintype "passive")
+			(uuid "36940781-db57-4ed3-809a-5bffe9aacbc1")
+		)
+		(pad "B10" smd roundrect
+			(at -1.75 0.04)
+			(size 0.38 1)
+			(layers "B.Cu" "B.Mask" "B.Paste")
+			(roundrect_rratio 0.25)
+			(uuid "e6d9b767-885d-4612-9abb-5cb372e4ead4")
+		)
+		(pad "B11" smd roundrect
+			(at -2.25 0.04)
+			(size 0.38 1)
+			(layers "B.Cu" "B.Mask" "B.Paste")
+			(roundrect_rratio 0.25)
+			(uuid "7d8b9ad8-cbbb-42a3-8f2f-9f4bdb7f286b")
+		)
+		(pad "B12" smd roundrect
+			(at -2.75 0.04)
+			(size 0.38 1)
+			(layers "B.Cu" "B.Mask" "B.Paste")
+			(roundrect_rratio 0.25)
+			(net "Net-(J1-GND-PadA1)")
+			(pinfunction "GND_B12")
+			(pintype "passive")
+			(uuid "3f5515e6-3ec4-41b0-8255-70155c5b8635")
+		)
+		(pad "SH" smd roundrect
+			(at -3.42 0.88)
+			(size 0.7 1.15)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(roundrect_rratio 0.25)
+			(net "unconnected-(J1-SHIELD-PadSH)")
+			(pinfunction "SHIELD_SH")
+			(pintype "passive")
+			(uuid "a9e3c479-2090-4122-ab2c-7b33aecdf803")
+		)
+		(pad "SH" smd roundrect
+			(at 3.42 0.88)
+			(size 0.7 1.15)
+			(layers "B.Cu" "B.Mask" "B.Paste")
+			(roundrect_rratio 0.25)
+			(net "unconnected-(J1-SHIELD-PadSH)")
+			(pinfunction "SHIELD_SH")
+			(pintype "passive")
+			(uuid "91f81d46-8453-430d-8164-25a831ff485a")
+		)
+		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Connector_USB.3dshapes/USB_C_Plug_Molex_105444.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -3534,6 +4069,12 @@
 		(path "/b1e3ed12-9562-46a6-ba58-94d17909ddad")
 		(sheetname "/")
 		(sheetfile "LABSI_PCB.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "2" "1" "3" "4")
+			)
+		)
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -3744,6 +4285,12 @@
 		(path "/104d0b8b-9c93-4284-a93e-16511d7c51e9")
 		(sheetname "/")
 		(sheetfile "LABSI_PCB.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1")
+			)
+		)
 		(attr exclude_from_bom)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
@@ -3880,6 +4427,12 @@
 		(path "/4a434a9b-e068-40f0-8db2-9796ccfab076")
 		(sheetname "/")
 		(sheetfile "LABSI_PCB.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -4033,6 +4586,12 @@
 		(path "/d22d0a72-8f18-4060-9741-a0bcf4a93470")
 		(sheetname "/")
 		(sheetfile "LABSI_PCB.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -4186,6 +4745,12 @@
 		(path "/d38e86be-0f43-4c2b-a36e-34f4ebc07ebe")
 		(sheetname "/")
 		(sheetfile "LABSI_PCB.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -4339,6 +4904,12 @@
 		(path "/045b668e-26c4-4148-a049-66967d660702")
 		(sheetname "/")
 		(sheetfile "LABSI_PCB.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2" "3" "4" "5" "6")
+			)
+		)
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -4863,6 +5434,12 @@
 		(path "/69c0f5e0-6f0f-4c84-81ce-26d159635cca")
 		(sheetname "/")
 		(sheetfile "LABSI_PCB.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -5016,6 +5593,12 @@
 		(path "/31eb3bb6-e60f-4255-93d4-985e747c4ef7")
 		(sheetname "/")
 		(sheetfile "LABSI_PCB.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "3" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -5390,6 +5973,12 @@
 		(path "/bfdc38f1-0eae-4dee-aaaa-ddb2f9dd8d4e")
 		(sheetname "/")
 		(sheetfile "LABSI_PCB.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -5543,6 +6132,12 @@
 		(path "/a8d730c4-2bec-47ce-b1b5-0d89f3a3e9b4")
 		(sheetname "/")
 		(sheetfile "LABSI_PCB.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2" "3" "4" "5" "6")
+			)
+		)
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -6067,6 +6662,12 @@
 		(path "/7d0755f2-0e7f-41c8-8e5a-92805c9a4512")
 		(sheetname "/")
 		(sheetfile "LABSI_PCB.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -6220,6 +6821,12 @@
 		(path "/6cecb2eb-8eb0-4787-80de-329fec7246ee")
 		(sheetname "/")
 		(sheetfile "LABSI_PCB.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -6365,6 +6972,12 @@
 		(path "/706808fc-d2f7-48d8-95cc-5146f117528b")
 		(sheetname "/")
 		(sheetfile "LABSI_PCB.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -6763,6 +7376,12 @@
 		(path "/8147941f-95c8-4680-916a-bded44a0e02d")
 		(sheetname "/")
 		(sheetfile "LABSI_PCB.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "2" "1" "3" "4")
+			)
+		)
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -6973,6 +7592,12 @@
 		(path "/8b63c9fe-076f-4f3b-87f7-62c16ca31903")
 		(sheetname "/")
 		(sheetfile "LABSI_PCB.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -7128,6 +7753,12 @@
 		(path "/7dde73cb-9980-4db6-96b9-d6ab0aa81a10")
 		(sheetname "/")
 		(sheetfile "LABSI_PCB.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -7281,6 +7912,12 @@
 		(path "/4fac6389-4501-4088-b741-8a1bf8bf4a65")
 		(sheetname "/")
 		(sheetfile "LABSI_PCB.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -7433,6 +8070,12 @@
 		(path "/86cd4cca-bff6-4e5d-b573-a3bdcc19a13b")
 		(sheetname "/")
 		(sheetfile "LABSI_PCB.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2" "4" "3")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -7609,6 +8252,12 @@
 		(path "/70465fff-b96e-4a8f-b2f7-24a5460010d3")
 		(sheetname "/")
 		(sheetfile "LABSI_PCB.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2" "3" "4" "5" "6")
+			)
+		)
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -7910,6 +8559,12 @@
 		(path "/dde98282-99d3-4dc4-b2e8-ef55c7d83b16")
 		(sheetname "/")
 		(sheetfile "LABSI_PCB.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -8172,6 +8827,12 @@
 		(path "/21a46df5-c8f3-494d-a249-993a27124462")
 		(sheetname "/")
 		(sheetfile "LABSI_PCB.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -8451,6 +9112,12 @@
 		(path "/9e544ccd-13e6-49c5-8de2-548f9476cc54")
 		(sheetname "/")
 		(sheetfile "LABSI_PCB.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -8604,6 +9271,12 @@
 		(path "/101a6aa1-b4c5-4782-8811-64ec5a4ca500")
 		(sheetname "/")
 		(sheetfile "LABSI_PCB.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -8757,6 +9430,12 @@
 		(path "/02e56f69-f1a0-4fe4-afe9-23df9ec1db6f")
 		(sheetname "/")
 		(sheetfile "LABSI_PCB.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -8909,6 +9588,12 @@
 		(path "/e36dd5c0-d82d-4bfa-8ac1-af490a25077b")
 		(sheetname "/")
 		(sheetfile "LABSI_PCB.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2" "3" "4")
+			)
+		)
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -9167,6 +9852,12 @@
 		(path "/37969174-362c-48ba-9922-3ddb22a2a1fa")
 		(sheetname "/")
 		(sheetfile "LABSI_PCB.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -9311,6 +10002,12 @@
 		(path "/c5588ae6-a997-43cc-9e0e-1ef76575960d")
 		(sheetname "/")
 		(sheetfile "LABSI_PCB.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -9573,6 +10270,12 @@
 		(path "/8e9809cd-fba6-4336-aca3-47fe264cc9a1")
 		(sheetname "/")
 		(sheetfile "LABSI_PCB.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -9842,6 +10545,12 @@
 		(path "/0f8a85d5-f870-4129-8d3e-8daaf04b6cff")
 		(sheetname "/")
 		(sheetfile "LABSI_PCB.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "2" "1" "3" "4")
+			)
+		)
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -10052,6 +10761,12 @@
 		(path "/0a387346-c34f-4629-b9f0-26029b5d4979")
 		(sheetname "/")
 		(sheetfile "LABSI_PCB.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1")
+			)
+		)
 		(attr exclude_from_bom)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
@@ -10188,6 +10903,12 @@
 		(path "/7e32715e-deb6-4043-8c26-67962b452471")
 		(sheetname "/")
 		(sheetfile "LABSI_PCB.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "3" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -10565,6 +11286,12 @@
 		(path "/3963c21f-7963-4380-a168-66cfa35e7f80")
 		(sheetname "/")
 		(sheetfile "LABSI_PCB.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -10731,6 +11458,12 @@
 		(path "/4550fda3-f1e1-42ea-8cf4-fc6c8c195f99")
 		(sheetname "/")
 		(sheetfile "LABSI_PCB.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -10935,6 +11668,12 @@
 		(path "/6ca4d245-f15d-4ad0-ac6f-7e4b663c9cba")
 		(sheetname "/")
 		(sheetfile "LABSI_PCB.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -11088,6 +11827,14 @@
 		(path "/295611c0-3e46-401a-ae6f-5540b4dcf8d9")
 		(sheetname "/")
 		(sheetfile "LABSI_PCB.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "19" "23" "15" "21" "22" "17" "16" "20" "18" "24" "3" "4" "13"
+					"14" "10" "9" "1" "2" "6" "5" "12" "11" "8" "7"
+				)
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -11625,6 +12372,12 @@
 		(path "/50e12599-9e51-421c-ac9c-018c3ac8543a")
 		(sheetname "/")
 		(sheetfile "LABSI_PCB.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1")
+			)
+		)
 		(attr exclude_from_bom)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
@@ -11794,6 +12547,12 @@
 		(path "/0d3dfdec-127c-4b3f-96ce-702d91395bef")
 		(sheetname "/")
 		(sheetfile "LABSI_PCB.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -11947,6 +12706,12 @@
 		(path "/75feb14f-d6e8-4b40-82be-798470e6da4d")
 		(sheetname "/")
 		(sheetfile "LABSI_PCB.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1")
+			)
+		)
 		(attr exclude_from_bom)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
@@ -12116,6 +12881,12 @@
 		(path "/9cfc6acd-bdf3-41a8-b9c3-fe0e43a427a7")
 		(sheetname "/")
 		(sheetfile "LABSI_PCB.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -12318,6 +13089,12 @@
 		(path "/636cffd3-6220-4ef1-923b-8457112b1cd3")
 		(sheetname "/")
 		(sheetfile "LABSI_PCB.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1")
+			)
+		)
 		(attr exclude_from_bom)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
@@ -12454,6 +13231,12 @@
 		(path "/38bc1e06-0665-4f61-bb9c-2112f79dc6a8")
 		(sheetname "/")
 		(sheetfile "LABSI_PCB.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "3" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -12828,6 +13611,12 @@
 		(path "/e1b68a49-4b7f-4f5d-8cd0-0c1909c89d81")
 		(sheetname "/")
 		(sheetfile "LABSI_PCB.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -12981,6 +13770,19 @@
 		(path "/aedfe63c-9cc8-4643-a04e-78e5a2c86567")
 		(sheetname "/")
 		(sheetfile "LABSI_PCB.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "10" "11" "12" "13" "14" "15" "16" "17" "29" "30" "31" "32" "33"
+					"34" "37" "38" "2" "3" "4" "5" "6" "18" "19" "20" "39" "40" "41" "42"
+					"43" "45" "46" "21" "25" "26" "27" "28" "44" "7" "22"
+				)
+			)
+			(unit
+				(name "B")
+				(pins "1" "48" "36" "24" "9" "49" "23" "35" "47" "8")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -13982,6 +14784,12 @@
 		(path "/86b41174-d1a9-412b-ada2-3db5b059694d")
 		(sheetname "/")
 		(sheetfile "LABSI_PCB.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "3" "2" "4" "10" "1" "11" "9" "8" "6" "7" "5")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -14435,6 +15243,12 @@
 		(path "/eba9a70a-86f5-49b3-9924-fdb0293099c9")
 		(sheetname "/")
 		(sheetfile "LABSI_PCB.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -14588,6 +15402,12 @@
 		(path "/e4a7dcbf-4c49-44f7-9a3e-6345ce71dc76")
 		(sheetname "/")
 		(sheetfile "LABSI_PCB.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -14741,6 +15561,12 @@
 		(path "/c18164f3-f78b-4284-922c-56685b28e7b9")
 		(sheetname "/")
 		(sheetfile "LABSI_PCB.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -14894,6 +15720,12 @@
 		(path "/89dc7f09-0e75-41db-92ce-b4a722a732df")
 		(sheetname "/")
 		(sheetfile "LABSI_PCB.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -15047,6 +15879,12 @@
 		(path "/3f43dd62-0bc3-456b-a553-01b4d19c0895")
 		(sheetname "/")
 		(sheetfile "LABSI_PCB.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -15200,6 +16038,12 @@
 		(path "/d61a808e-5172-4a30-bf11-409dd26f4e5c")
 		(sheetname "/")
 		(sheetfile "LABSI_PCB.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -15353,6 +16197,12 @@
 		(path "/4ab326ec-d925-408e-8477-cf241825224a")
 		(sheetname "/")
 		(sheetfile "LABSI_PCB.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -15555,6 +16405,12 @@
 		(path "/ef348777-a6a8-49c8-bd8f-f7ae9b5e29c5")
 		(sheetname "/")
 		(sheetfile "LABSI_PCB.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -15823,6 +16679,12 @@
 		(path "/05fa0bf1-a310-4d3b-9634-07ce1109908f")
 		(sheetname "/")
 		(sheetfile "LABSI_PCB.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "2" "1" "3" "4")
+			)
+		)
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -16046,6 +16908,12 @@
 		(path "/34084c7f-d0e7-4349-8a46-8dfc9353eaf3")
 		(sheetname "/")
 		(sheetfile "LABSI_PCB.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -16250,6 +17118,12 @@
 		(path "/38ff8106-311a-47bd-add0-53af471c22d7")
 		(sheetname "/")
 		(sheetfile "LABSI_PCB.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -16399,6 +17273,12 @@
 		(path "/ae517828-87d7-44af-a313-6c8c681d87f1")
 		(sheetname "/")
 		(sheetfile "LABSI_PCB.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line

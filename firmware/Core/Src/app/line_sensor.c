@@ -9,9 +9,9 @@
 
 #define MAX_ADC_READ 3900.0f
 
-float update_line_position(volatile uint16_t *bufferADC)
+float update_line_position(volatile uint16_t *bufferADC, volatile float *normalizedADC)
 {
-	static const float min_adc_read[N_SENSORS] = {1700.0f, 1400.0f, 1500.0f, 1750.0f, 1800.0f};
+	static const float min_adc_read[N_SENSORS] = {1200.0f, 1000.0f, 1100.0f, 1000.0f, 1400.0f};
 	static const float weights[N_SENSORS] = {-32.0f, -16.0f, 0.0f, 16.0f, 32.0f};
 	static float last_position;
 	float sum = 0.0f;
@@ -29,15 +29,21 @@ float update_line_position(volatile uint16_t *bufferADC)
 		{
 			normalized = 1.0f;
 		}
-
+		normalizedADC[i] = normalized;
 		sum += normalized;
 		weight_sum += (normalized * weights[i]);
 	}
 
-	if(sum < 0.4f) return last_position;
+	if(sum < 0.4f)
+	{
+		if (last_position > 0.0f) return 32.0f;
+		if (last_position < 0.0f) return -32.0f;
+		return 0.0f;
+	}
 
 	float position = weight_sum / sum;
 	last_position = position;
+	//if(position > 16.0f || position < -16.0f) last_position = position;
 
 	return position;
 }

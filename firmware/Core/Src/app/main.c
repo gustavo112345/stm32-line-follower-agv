@@ -28,7 +28,7 @@
 #include <stdio.h>
 #include <stdint.h>
 
-float v_ref = 0.75f;
+//float v_ref = 0.75f;
 uint8_t bufferMSG[250];
 uint32_t prevTick = 0;
 
@@ -43,7 +43,7 @@ int main(void)
 			prevTick = tick;
 			if(!usart_tx_busy())
 			{
-				snprintf((char*)bufferMSG,sizeof(bufferMSG),"%d,%f,%u\n",isRunning,v_ref,bat_percent(batteryLUT,v_bat,LUT_SIZE));
+				snprintf((char*)bufferMSG,sizeof(bufferMSG),"%d,%f,%u\n",is_Running,v_ref,bat_percent(batteryLUT,v_bat,LUT_SIZE));
 				send_message((char*)bufferMSG);
 			}
 		}

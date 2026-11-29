@@ -21,7 +21,7 @@
 #include <stdint.h>
 #include <stdbool.h>
 
-extern volatile bool isRunning;
+extern volatile bool is_Running;
 extern float v_ref;
 extern volatile uint16_t head;
 extern volatile uint8_t msg_received;

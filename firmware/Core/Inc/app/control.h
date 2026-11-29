@@ -21,7 +21,7 @@
 #include "app/apply_pwm.h"
 #include "app/speed_profile.h"
 
-extern float v_ref;
+//extern float v_ref;
 extern volatile float v_bat;
 void TIM1_BRK_TIM9_IRQHandler(void);
 void control_update(void);
