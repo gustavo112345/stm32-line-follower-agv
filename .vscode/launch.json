@@ -1,0 +1,21 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Debug STM32",
+      "type": "cortex-debug",
+      "request": "launch",
+      "servertype": "openocd",
+      "cwd": "${workspaceFolder}/firmware",
+      "executable": "${workspaceFolder}/firmware/Debug/LABSI_STM32_AVG.elf",
+      "gdbPath": "gdb-multiarch",
+      "configFiles": ["interface/stlink.cfg", "target/stm32f4x.cfg"],
+      "preLaunchTask": "Compilar STM32",
+      "runToEntryPoint": "main",
+      "liveWatch": {
+        "enabled": true,
+        "samplesPerSecond": 20
+      }
+    }
+  ]
+}

@@ -6,6 +6,7 @@
  */
 
 #include "app/usart_received.h"
+#include "app/telemetry.h"
 
 volatile uint16_t head;
 static uint16_t tail = 0;
@@ -47,6 +48,8 @@ void process_usart_command(void)
 	case '-':
 		v_ref -= 0.05f;
 		break;
+	case 't':
+		telemetry_send_start();
 	}
 	msg_received = 0;
 }

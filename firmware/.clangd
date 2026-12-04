@@ -1,0 +1,2 @@
+CompileFlags:
+  Remove: [-fcyclomatic-complexity, -fstack-usage, --specs=*, -specs=*]

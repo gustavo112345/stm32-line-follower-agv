@@ -1,0 +1,40 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Compilar STM32",
+      "type": "shell",
+      "command": "TC=$(ls -d /opt/st/stm32cubeide*/plugins/*gnu-tools-for-stm32*/tools/bin ~/st/stm32cubeide*/plugins/*gnu-tools-for-stm32*/tools/bin 2>/dev/null | sort -V | tail -1); if [ -z \"$TC\" ]; then echo 'Nao encontrei o compilador da ST'; exit 1; fi; echo \"A usar: $TC\"; PATH=\"$TC:$PATH\" make -C Debug -j12 all",
+      "options": { "cwd": "${workspaceFolder}/firmware" },
+      "group": { "kind": "build", "isDefault": true },
+      "problemMatcher": {
+        "owner": "gcc-arm",
+        "source": "gcc",
+        "fileLocation": ["relative", "${workspaceFolder}/firmware/Debug"],
+        "pattern": {
+          "regexp": "^(.*?):(\\d+):(\\d+):\\s+(warning|error|fatal error|note):\\s+(.*)$",
+          "file": 1,
+          "line": 2,
+          "column": 3,
+          "severity": 4,
+          "message": 5
+        }
+      }
+    },
+    {
+      "label": "Gravar STM32",
+      "type": "shell",
+      "command": "openocd -f interface/stlink.cfg -f target/stm32f4x.cfg -c \"program Debug/LABSI_STM32_AVG.elf verify reset exit\"",
+      "options": { "cwd": "${workspaceFolder}/firmware" },
+      "dependsOn": "Compilar STM32",
+      "problemMatcher": []
+    },
+    {
+      "label": "Limpar STM32",
+      "type": "shell",
+      "command": "make -C Debug clean",
+      "options": { "cwd": "${workspaceFolder}/firmware" },
+      "problemMatcher": []
+    }
+  ]
+}

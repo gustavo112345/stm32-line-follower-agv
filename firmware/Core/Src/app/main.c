@@ -22,8 +22,9 @@
 #include "app/usart_received.h"
 #include "app/time_base.h"
 #include "app/control.h"
+#include "app/telemetry.h"
 
-#include "system_stm32f4xx.h"
+//#include "system_stm32f4xx.h"
 #include "core_cm4.h"
 #include <stdio.h>
 #include <stdint.h>
@@ -35,13 +36,14 @@ uint32_t prevTick = 0;
 int main(void)
 {
 	Hardware_Init();
+	telemetry_send();
 	while(1)
 	{
 		if(msg_received == 1) process_usart_command();
 		if(tick - prevTick >= 100)
 		{
 			prevTick = tick;
-			if(!usart_tx_busy())
+			if(!usart_tx_busy() && !telemetry_busy())
 			{
 				snprintf((char*)bufferMSG,sizeof(bufferMSG),"%d,%f,%u\n",is_Running,v_ref,bat_percent(batteryLUT,v_bat,LUT_SIZE));
 				send_message((char*)bufferMSG);
