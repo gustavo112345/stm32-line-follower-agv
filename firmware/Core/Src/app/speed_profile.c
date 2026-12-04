@@ -36,7 +36,7 @@ float calc_v_ref(float w_car_ref, volatile float *normalizedADC)
 
 	if((fabsf(w_car_ref) >= 6.0f) && ((normalizedADC[IR_FAR_RIGHT] > 0.5f) || (normalizedADC[IR_FAR_LEFT] > 0.5f)))
 	{
-		v_ref = 0.70f;
+		v_ref = 0.65f;
 	}
 
 	return v_ref;
