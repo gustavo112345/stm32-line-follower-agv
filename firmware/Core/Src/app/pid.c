@@ -9,7 +9,7 @@
 
 volatile struct PID_parameters PID_angular =
 {
-		.kp = 0.8f,
+		.kp = 0.5f,
 		.ki = 0.0f,
 		.kd = 1.0f,
 		.integral = 0.0f,
@@ -26,7 +26,7 @@ volatile struct PID_parameters PID_right_motor =
 		.integral = 0.0f,
 		.prev_error = 0.0f,
 		.max_value = 8.4f,
-		.min_value = -8.4f,
+		.min_value = -1.5f,
 };
 
 volatile struct PID_parameters PID_left_motor =
@@ -37,7 +37,7 @@ volatile struct PID_parameters PID_left_motor =
 		.integral = 0.0f,
 		.prev_error = 0.0f,
 		.max_value = 8.4f,
-		.min_value = -8.4f,
+		.min_value = -1.5f,
 };
 
 void pid_reset(volatile struct PID_parameters *param)

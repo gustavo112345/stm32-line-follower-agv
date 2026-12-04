@@ -12,6 +12,10 @@ firmware/.settings/
 *.map
 .metadata/
 
+# clangd (cada PC gera os seus)
+.cache/
+compile_commands.json
+
 # KiCad / Hardware
 *-bak
 *.bck
@@ -28,6 +32,10 @@ scripts/venv/
 __pycache__/
 *.pyc
 *.pyo
+
+# Dados de telemetria gerados pelos scripts
+scripts/*.csv
+scripts/*.png
 
 # Local history
 .history/

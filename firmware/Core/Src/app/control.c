@@ -40,6 +40,8 @@ void control_update(void)
 		kinematics(&w_wheel_target, ramp_velocity(v_ref), w_car_ref);
 		right_motor_volt = pid_controller(&PID_right_motor, encoders.w_wheel[RIGHT_MOTOR], w_wheel_target.right);
 		left_motor_volt = pid_controller(&PID_left_motor, encoders.w_wheel[LEFT_MOTOR], w_wheel_target.left);
+		//right_motor_volt = 2.0f;
+		//left_motor_volt = 2.0f;
 		apply_pwm(right_motor_volt, left_motor_volt, v_bat);
 		log_telemetry();
 	}

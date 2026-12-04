@@ -32,11 +32,11 @@ float ramp_velocity(float v_ref)
 
 float calc_v_ref(float w_car_ref, volatile float *normalizedADC)
 {
-	float v_ref = 1.20f;
+	float v_ref = 1.10f;
 
-	if((fabsf(w_car_ref) >= 9.0f) && ((normalizedADC[IR_FAR_RIGHT] > 0.5f) || (normalizedADC[IR_FAR_LEFT] > 0.5f)))
+	if((fabsf(w_car_ref) >= 6.0f) && ((normalizedADC[IR_FAR_RIGHT] > 0.5f) || (normalizedADC[IR_FAR_LEFT] > 0.5f)))
 	{
-		v_ref = 0.50f;
+		v_ref = 0.70f;
 	}
 
 	return v_ref;

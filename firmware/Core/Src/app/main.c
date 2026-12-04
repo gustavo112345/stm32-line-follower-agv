@@ -36,9 +36,9 @@ uint32_t prevTick = 0;
 int main(void)
 {
 	Hardware_Init();
-	telemetry_send();
 	while(1)
 	{
+		telemetry_send();
 		if(msg_received == 1) process_usart_command();
 		if(tick - prevTick >= 100)
 		{
