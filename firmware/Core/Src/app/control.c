@@ -46,10 +46,10 @@ void control_update(void)
 		//w_car_ref = pid_controller(&PID_angular, position, 0.0f);
 		//v_ref = calc_v_ref(w_car_ref,normalizedADC);
 		//kinematics(&w_wheel_target, ramp_velocity(v_ref), w_car_ref);
-		w_wheel_target.right = w_wheel_target.left = motor_ramp_test(0.1f);
-		
-		right_motor_volt = pid_controller(&PID_right_motor, encoders.w_wheel[RIGHT_MOTOR], w_wheel_target.right);
-		left_motor_volt = pid_controller(&PID_left_motor, encoders.w_wheel[LEFT_MOTOR], w_wheel_target.left);
+		//w_wheel_target.right = w_wheel_target.left = motor_staircase_test(0.5f,500);
+		right_motor_volt = left_motor_volt = motor_staircase_test(0.5f,500);
+		//right_motor_volt = pid_controller(&PID_right_motor, encoders.w_wheel[RIGHT_MOTOR], w_wheel_target.right);
+		//left_motor_volt = pid_controller(&PID_left_motor, encoders.w_wheel[LEFT_MOTOR], w_wheel_target.left);
 		apply_pwm(right_motor_volt, left_motor_volt, v_bat);
 		log_telemetry();
 	}
