@@ -12,6 +12,9 @@ firmware/.settings/
 *.map
 .metadata/
 
+# CMake (build do VSCodium)
+firmware/build/
+
 # clangd (cada PC gera os seus)
 .cache/
 compile_commands.json
@@ -36,6 +39,7 @@ __pycache__/
 # Dados de telemetria gerados pelos scripts
 scripts/*.csv
 scripts/*.png
+scripts/*.bin
 
 # Local history
 .history/

@@ -7,6 +7,14 @@
 
 #include "app/control.h"
 #include "app/telemetry.h"
+#include "app/line_sensor.h"
+#include "app/pid.h"
+#include "app/encoder.h"
+#include "app/battery.h"
+#include "app/kinematics.h"
+#include "app/apply_pwm.h"
+#include "app/speed_profile.h"
+#include "app/motor_test.h"
 
 volatile bool is_Running = false;
 volatile float v_bat;
@@ -34,14 +42,14 @@ void control_update(void)
 
 	if(is_Running)
 	{
-		position = update_line_position(bufferADC,normalizedADC);
-		w_car_ref = pid_controller(&PID_angular, position, 0.0f);
-		v_ref = calc_v_ref(w_car_ref,normalizedADC);
-		kinematics(&w_wheel_target, ramp_velocity(v_ref), w_car_ref);
+		//position = update_line_position(bufferADC,normalizedADC);
+		//w_car_ref = pid_controller(&PID_angular, position, 0.0f);
+		//v_ref = calc_v_ref(w_car_ref,normalizedADC);
+		//kinematics(&w_wheel_target, ramp_velocity(v_ref), w_car_ref);
+		w_wheel_target.right = w_wheel_target.left = motor_ramp_test(0.1f);
+		
 		right_motor_volt = pid_controller(&PID_right_motor, encoders.w_wheel[RIGHT_MOTOR], w_wheel_target.right);
 		left_motor_volt = pid_controller(&PID_left_motor, encoders.w_wheel[LEFT_MOTOR], w_wheel_target.left);
-		//right_motor_volt = 2.0f;
-		//left_motor_volt = 2.0f;
 		apply_pwm(right_motor_volt, left_motor_volt, v_bat);
 		log_telemetry();
 	}
@@ -74,3 +82,4 @@ void log_telemetry(void)
 	telemetry.v_bat = v_bat;
 	telemetry_write(&telemetry);
 }
+

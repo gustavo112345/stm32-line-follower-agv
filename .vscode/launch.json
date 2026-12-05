@@ -7,7 +7,7 @@
       "request": "launch",
       "servertype": "openocd",
       "cwd": "${workspaceFolder}/firmware",
-      "executable": "${workspaceFolder}/firmware/Debug/LABSI_STM32_AVG.elf",
+      "executable": "${workspaceFolder}/firmware/build/LABSI_STM32_AVG.elf",
       "gdbPath": "gdb-multiarch",
       "configFiles": ["interface/stlink.cfg", "target/stm32f4x.cfg"],
       "preLaunchTask": "Compilar STM32",

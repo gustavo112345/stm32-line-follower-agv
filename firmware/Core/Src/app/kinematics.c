@@ -10,7 +10,7 @@
 #define WHEELBASE_M 0.09f
 #define WHEEL_RADIUS_M 0.017f
 
-volatile struct WheelVelocities w_wheel_target;
+volatile struct WheelVelocities w_wheel_target = {0};
 
 void kinematics(volatile struct WheelVelocities *w_wheel_target  ,float v_ref, float w_car_ref)
 {

@@ -79,38 +79,46 @@ def get_key():
     return sys.stdin.read(1) if ready else None
 
 
-def parse_samples(raw):
-    """Recupera as amostras mesmo com bytes perdidos pelo caminho.
-
-    Percorre os bytes a procura de sitios onde duas amostras seguidas tem os
-    'sample' consecutivos (n e n+1). A partir dai le enquanto a sequencia
-    continuar. Quando parte (bytes perdidos), volta a procurar byte a byte.
-    No inicio e no fim podem estar linhas de estado em texto: sao ignoradas.
-    """
+def _scan(raw, min_run, accept):
+    """Procura sequencias de pelo menos min_run amostras seguidas."""
     found = {}
     i = 0
     n = len(raw)
-    while i + MIN_RUN * SAMPLE_SIZE <= n:
-        # So aceita um inicio com MIN_RUN amostras seguidas, para lixo que por
-        # acaso tenha dois numeros consecutivos nao passar por amostra
+    while i + min_run * SAMPLE_SIZE <= n:
         first = struct.unpack_from('<I', raw, i)[0]
-        if any(struct.unpack_from('<I', raw, i + k * SAMPLE_SIZE)[0] != first + k
-               for k in range(1, MIN_RUN)):
+        if not accept(first) or any(
+                struct.unpack_from('<I', raw, i + k * SAMPLE_SIZE)[0] != first + k
+                for k in range(1, min_run)):
             i += 1
             continue
-        # Inicio de uma sequencia valida. Cada amostra so e aceite se a seguinte
-        # tambem estiver no sitio certo: se se perderam bytes dentro de uma
-        # amostra, o 'sample' dela ainda bate certo mas os valores nao, e e a
-        # seguinte que denuncia o problema.
+        # Cada amostra so e aceite se a seguinte tambem estiver no sitio certo:
+        # se se perderam bytes dentro de uma amostra, o 'sample' dela ainda bate
+        # certo mas os valores nao, e e a seguinte que denuncia o problema.
         j = i
         while j + 2 * SAMPLE_SIZE <= n:
             cur = struct.unpack_from(SAMPLE_FMT, raw, j)
             nxt = struct.unpack_from(SAMPLE_FMT, raw, j + SAMPLE_SIZE)
-            if nxt[0] != cur[0] + 1:
+            if nxt[0] != cur[0] + 1 or not accept(cur[0]):
                 break
             found[cur[0]] = cur
             j += SAMPLE_SIZE
         i = j + 1
+    return found
+
+
+def parse_samples(raw):
+    """Recupera as amostras mesmo com bytes perdidos pelo caminho.
+
+    1.a passagem: so aceita blocos com MIN_RUN amostras seguidas, para ter a
+    certeza de que sao amostras e nao lixo. Isso da a gama de numeros validos.
+    2.a passagem: dentro dessa gama aceita tambem pedacos curtos (2 amostras),
+    que ficam entre perdas muito proximas.
+    """
+    found = _scan(raw, MIN_RUN, lambda s: True)
+    if not found:
+        return []
+    lo, hi = min(found), max(found)
+    found.update(_scan(raw, 2, lambda s: lo <= s <= hi + 1))
     return [found[k] for k in sorted(found)]
 
 
@@ -235,6 +243,10 @@ def process(raw):
     lost = expected - len(samples)
     print(f"Amostras validas: {len(samples)} de {expected} ({first} a {last}), "
           f"{expected * DT:.2f} s.")
+    lost_bytes = expected * SAMPLE_SIZE - len(raw)
+    if lost_bytes > 0:
+        print(f"Bytes recebidos: {len(raw)} de ~{expected * SAMPLE_SIZE} "
+              f"(perderam-se ~{lost_bytes} bytes, {100 * lost_bytes / (expected * SAMPLE_SIZE):.1f}%).")
     if lost > 0:
         print(f"Aviso: faltam {lost} amostras ({100 * lost / expected:.1f}%). "
               f"O BLE perdeu bytes: aumenta o SEND_PAUSE_MS no telemetry.c.")
