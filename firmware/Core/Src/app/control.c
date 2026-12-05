@@ -15,6 +15,7 @@
 #include "app/apply_pwm.h"
 #include "app/speed_profile.h"
 #include "app/motor_test.h"
+#include "app/motor_models.h"
 
 volatile bool is_Running = false;
 volatile float v_bat;
@@ -24,6 +25,8 @@ volatile float right_motor_volt;
 volatile float left_motor_volt;
 volatile float v_ref;
 volatile float normalizedADC[N_SENSORS];
+volatile float ff_right;
+volatile float ff_left;
 struct telem telemetry;
 
 void TIM1_BRK_TIM9_IRQHandler(void)
@@ -42,14 +45,18 @@ void control_update(void)
 
 	if(is_Running)
 	{
-		//position = update_line_position(bufferADC,normalizedADC);
-		//w_car_ref = pid_controller(&PID_angular, position, 0.0f);
-		//v_ref = calc_v_ref(w_car_ref,normalizedADC);
-		//kinematics(&w_wheel_target, ramp_velocity(v_ref), w_car_ref);
-		//w_wheel_target.right = w_wheel_target.left = motor_staircase_test(0.5f,500);
-		right_motor_volt = left_motor_volt = motor_staircase_test(0.5f,500);
-		//right_motor_volt = pid_controller(&PID_right_motor, encoders.w_wheel[RIGHT_MOTOR], w_wheel_target.right);
-		//left_motor_volt = pid_controller(&PID_left_motor, encoders.w_wheel[LEFT_MOTOR], w_wheel_target.left);
+		position = update_line_position(bufferADC,normalizedADC);
+		w_car_ref = pid_controller(&PID_angular, position, 0.0f);
+		v_ref = calc_v_ref(normalizedADC);
+		kinematics(&w_wheel_target, ramp_velocity(v_ref), w_car_ref);
+		ff_right = feedforward(w_wheel_target.right, K_RIGHT, V0_RIGHT);
+		ff_left = feedforward(w_wheel_target.left, K_LEFT, V0_LEFT);
+		PID_right_motor.max_value =  v_bat - ff_right;
+		PID_right_motor.min_value = -v_bat - ff_right;
+		PID_left_motor.max_value =  v_bat - ff_left;
+		PID_left_motor.min_value = -v_bat - ff_left;
+		right_motor_volt = ff_right + pid_controller(&PID_right_motor, encoders.w_wheel[RIGHT_MOTOR], w_wheel_target.right);
+		left_motor_volt = ff_left + pid_controller(&PID_left_motor, encoders.w_wheel[LEFT_MOTOR], w_wheel_target.left);
 		apply_pwm(right_motor_volt, left_motor_volt, v_bat);
 		log_telemetry();
 	}
