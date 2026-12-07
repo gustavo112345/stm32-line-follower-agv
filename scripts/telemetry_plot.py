@@ -7,9 +7,13 @@ Teclas:  1 = arrancar   2 = parar   + / - = velocidade   t = enviar telemetria  
 Os bytes recebidos ficam num .bin. Para os voltar a processar sem o carro:
     python telemetry_plot.py telem_AAAAMMDD_HHMMSS.bin
 
-Formato de cada amostra (32 bytes, little-endian), igual a struct telem:
-    uint32 sample
-    float  w_target_right, w_target_left, w_right, w_left, volt_right, volt_left, v_bat
+Formato de cada amostra (16 bytes, little-endian), igual a struct telem
+(modo 'normal'; o modo 'sensores' esta descrito junto do MODE, mais abaixo):
+    uint16 sample
+    int16  w_target_right, w_target_left, w_right, w_left   (rad/s x100)
+    uint16 v_bat                                            (V x1000)
+    int16  position                                         (x100)
+    int16  w_car_ref                                        (rad/s x100)
 """
 
 import asyncio
@@ -33,14 +37,27 @@ else:
 MAC_ADDRESS = "20:D1:01:79:78:0B"
 UART_UUID = "0000ffe1-0000-1000-8000-00805f9b34fb"
 
-SAMPLE_FMT = '<I7f'
-SAMPLE_SIZE = struct.calcsize(SAMPLE_FMT)      # 32
-DT = 0.005                                      # 5 ms entre amostras
-FIELDS = ['sample', 'w_target_right', 'w_target_left', 'w_right', 'w_left',
-          'volt_right', 'volt_left', 'v_bat']
+# MODE escolhe o formato, que tem de bater com a struct telem do firmware:
+#   'normal'   -> rodas, bateria, position e w_car_ref
+#   'sensores' -> as 5 leituras normalizadas dos IR, position e w_car_ref
+MODE = 'sensores'
 
+if MODE == 'sensores':
+    SAMPLE_FMT = '<H7h'
+    FIELDS = ['sample', 'ir0', 'ir1', 'ir2', 'ir3', 'ir4', 'position', 'w_car_ref']
+    SCALES = (1000.0,) * 5 + (100.0, 100.0)
+else:
+    SAMPLE_FMT = '<H4hH2h'
+    FIELDS = ['sample', 'w_target_right', 'w_target_left', 'w_right', 'w_left',
+              'v_bat', 'position', 'w_car_ref']
+    # Escalas iguais as TELEM_SCALE_* do telemetry.h (ordem dos campos depois do sample)
+    SCALES = (100.0, 100.0, 100.0, 100.0, 1000.0, 100.0, 100.0)
+SAMPLE_SIZE = struct.calcsize(SAMPLE_FMT)      # 16 nos dois modos
+DT = 0.005                                      # 5 ms entre amostras
 MIN_RUN = 4            # amostras seguidas para aceitar um bloco
+BUFFER_SIZE = 2000     # igual ao BUFFER_SIZE do telemetry.c
 IDLE_TIMEOUT = 2.0      # s sem chegar nada -> acabou
+MAX_PASSES = 2          # quantas vezes pede o buffer (o STM32 guarda-o ate voltar a arrancar)
 MAX_TIMEOUT = 120.0     # s no maximo para o envio todo
 
 # Linha de estado que o main manda a cada 100 ms: "%d,%f,%u\n"
@@ -79,15 +96,21 @@ def get_key():
     return sys.stdin.read(1) if ready else None
 
 
+def _consecutive(a, b):
+    """True se b e a amostra a seguir a a (o sample de 16 bits da a volta aos 65535)."""
+    return (b - a) & 0xFFFF == 1
+
+
 def _scan(raw, min_run, accept):
     """Procura sequencias de pelo menos min_run amostras seguidas."""
     found = {}
     i = 0
     n = len(raw)
     while i + min_run * SAMPLE_SIZE <= n:
-        first = struct.unpack_from('<I', raw, i)[0]
+        first = struct.unpack_from('<H', raw, i)[0]
         if not accept(first) or any(
-                struct.unpack_from('<I', raw, i + k * SAMPLE_SIZE)[0] != first + k
+                not _consecutive(struct.unpack_from('<H', raw, i + (k - 1) * SAMPLE_SIZE)[0],
+                                 struct.unpack_from('<H', raw, i + k * SAMPLE_SIZE)[0])
                 for k in range(1, min_run)):
             i += 1
             continue
@@ -98,12 +121,19 @@ def _scan(raw, min_run, accept):
         while j + 2 * SAMPLE_SIZE <= n:
             cur = struct.unpack_from(SAMPLE_FMT, raw, j)
             nxt = struct.unpack_from(SAMPLE_FMT, raw, j + SAMPLE_SIZE)
-            if nxt[0] != cur[0] + 1 or not accept(cur[0]):
+            if not _consecutive(cur[0], nxt[0]) or not accept(cur[0]):
                 break
             found[cur[0]] = cur
             j += SAMPLE_SIZE
         i = j + 1
     return found
+
+
+def _unwrap(keys):
+    """Devolve uma funcao que torna o sample de 16 bits continuo (sem a volta aos 65535)."""
+    if keys and max(keys) - min(keys) > 32768:
+        return lambda k: k + 65536 if k < 32768 else k
+    return lambda k: k
 
 
 def parse_samples(raw):
@@ -113,22 +143,37 @@ def parse_samples(raw):
     certeza de que sao amostras e nao lixo. Isso da a gama de numeros validos.
     2.a passagem: dentro dessa gama aceita tambem pedacos curtos (2 amostras),
     que ficam entre perdas muito proximas.
+    Devolve tuplos (sample, valores ja convertidos para as unidades reais).
     """
     found = _scan(raw, MIN_RUN, lambda s: True)
     if not found:
         return []
-    lo, hi = min(found), max(found)
-    found.update(_scan(raw, 2, lambda s: lo <= s <= hi + 1))
-    return [found[k] for k in sorted(found)]
+    uw = _unwrap(list(found))
+    # Bytes perdidos podem desalinhar a leitura e fabricar numeros 'sample'
+    # absurdos. O buffer tem no maximo BUFFER_SIZE amostras seguidas, por isso
+    # fica-se so com as que estao perto da mediana.
+    keys = sorted(uw(k) for k in found)
+    med = keys[len(keys) // 2]
+    found = {k: v for k, v in found.items() if abs(uw(k) - med) <= BUFFER_SIZE}
+    lo = min(uw(k) for k in found)
+    hi = max(uw(k) for k in found)
+    found.update(_scan(raw, 2, lambda s: lo <= uw(s) <= hi + 1))
+
+    out = []
+    for k in sorted(found, key=uw):
+        v = found[k]
+        out.append((uw(k),) + tuple(x / sc for x, sc in zip(v[1:], SCALES)))
+    return out
 
 
-async def dump(client):
-    """Para o carro, pede a telemetria e devolve os bytes recebidos."""
+async def dump(client, stop_car=True):
+    """Pede a telemetria (parando antes o carro) e devolve os bytes recebidos."""
     global capturing, last_rx
 
-    print("\n\nA parar o carro e a pedir a telemetria...")
-    await client.write_gatt_char(UART_UUID, b'2', response=False)
-    await asyncio.sleep(0.3)
+    if stop_car:
+        print("\n\nA parar o carro e a pedir a telemetria...")
+        await client.write_gatt_char(UART_UUID, b'2', response=False)
+        await asyncio.sleep(0.3)
 
     capture.clear()
     capturing = True
@@ -163,16 +208,71 @@ def save_csv(samples, path):
             w.writerow([f"{(s[0] - s0) * DT:.3f}"] + list(s))
 
 
-def plot(samples, png_path):
+def plot_pd(ax, t, pos, w_car):
+    """Entrada e saida do PD de posicao, cada uma com o seu eixo."""
+    ax.plot(t, pos, color='tab:green', label='position')
+    ax.axhline(0, color='gray', lw=0.8)
+    ax.set_ylabel('position', color='tab:green')
+    ax.set_xlabel('tempo (s)')
+    axb = ax.twinx()
+    axb.plot(t, w_car, color='tab:purple', alpha=0.8, label='w_car_ref')
+    axb.set_ylabel('w_car_ref (rad/s)', color='tab:purple')
+    lines = ax.get_lines()[:1] + axb.get_lines()
+    ax.legend(lines, [l.get_label() for l in lines], loc='upper right')
+    ax.grid(True, alpha=0.3)
+
+
+def plot_sensores(samples, png_path):
     import matplotlib.pyplot as plt
 
     s0 = samples[0][0]
     t = [(s[0] - s0) * DT for s in samples]
     col = list(zip(*samples))
-    tgt_r, tgt_l, w_r, w_l, u_r, u_l, vbat = col[1:]
+    ir = col[1:6]
+    pos, w_car = col[6], col[7]
+    soma = [sum(v) for v in zip(*ir)]
 
     fig, ax = plt.subplots(3, 1, sharex=True, figsize=(11, 8))
-    fig.suptitle(f"Telemetria AGV ({len(samples)} amostras, {t[-1]:.2f} s)")
+    fig.suptitle(f"Sensores IR ({len(samples)} amostras, {t[-1]:.2f} s)")
+
+    # Indice como no normalizedADC (peso -32, -16, 0, 16, 32)
+    nomes = ['ir0 (peso -32)', 'ir1 (peso -16)', 'ir2 (meio)', 'ir3 (peso +16)', 'ir4 (peso +32)']
+    for v, nome in zip(ir, nomes):
+        ax[0].plot(t, v, label=nome)
+    ax[0].axhline(0.5, color='gray', ls=':', lw=0.8)
+    ax[0].set_ylabel('leitura normalizada')
+    ax[0].set_ylim(-0.05, 1.05)
+    ax[0].legend(loc='upper right', fontsize=8, ncol=5)
+    ax[0].grid(True, alpha=0.3)
+
+    ax[1].plot(t, soma, color='black', label='soma dos 5')
+    ax[1].axhline(0.15, color='red', ls='--', lw=1, label='limiar linha perdida (0.15)')
+    ax[1].set_ylabel('soma')
+    ax[1].legend(loc='upper right')
+    ax[1].grid(True, alpha=0.3)
+
+    plot_pd(ax[2], t, pos, w_car)
+
+    fig.tight_layout()
+    fig.savefig(png_path, dpi=120)
+    plt.show()
+
+
+def plot(samples, png_path):
+    if MODE == 'sensores':
+        plot_sensores(samples, png_path)
+        return
+
+    import matplotlib.pyplot as plt
+
+    s0 = samples[0][0]
+    t = [(s[0] - s0) * DT for s in samples]
+    col = list(zip(*samples))
+    tgt_r, tgt_l, w_r, w_l, vbat, pos, w_car = col[1:]
+
+    fig, ax = plt.subplots(3, 1, sharex=True, figsize=(11, 8))
+    fig.suptitle(f"Telemetria AGV ({len(samples)} amostras, {t[-1]:.2f} s, "
+                 f"bateria {vbat[0]:.2f} -> {vbat[-1]:.2f} V)")
 
     ax[0].plot(t, tgt_r, '--', label='alvo')
     ax[0].plot(t, w_r, label='medida')
@@ -182,20 +282,41 @@ def plot(samples, png_path):
     ax[1].plot(t, w_l, label='medida')
     ax[1].set_ylabel('roda esq (rad/s)')
 
-    ax[2].plot(t, u_r, label='tensao dir')
-    ax[2].plot(t, u_l, label='tensao esq')
-    ax[2].plot(t, vbat, ':', color='gray', label='v_bat')
-    ax[2].plot(t, [-v for v in vbat], ':', color='gray')
-    ax[2].set_ylabel('tensao (V)')
-    ax[2].set_xlabel('tempo (s)')
+    plot_pd(ax[2], t, pos, w_car)
 
-    for a in ax:
+    for a in ax[:2]:
         a.grid(True, alpha=0.3)
         a.legend(loc='upper right')
 
     fig.tight_layout()
     fig.savefig(png_path, dpi=120)
     plt.show()
+
+
+def missing_count(raw):
+    samples = parse_samples(raw)
+    if not samples:
+        return None
+    return (samples[-1][0] - samples[0][0] + 1) - len(samples)
+
+
+async def dump_passes(client):
+    """Pede o buffer ate MAX_PASSES vezes e junta tudo.
+
+    O BLE perde bytes espalhados, e cada byte perdido estraga uma amostra.
+    Como as perdas caem em sitios diferentes em cada envio, juntar duas
+    passagens recupera quase todas as amostras (o parser junta-as pelo
+    numero 'sample', por isso basta concatenar os bytes).
+    """
+    raw = await dump(client, stop_car=True)
+    for n in range(2, MAX_PASSES + 1):
+        miss = missing_count(raw)
+        if miss is None or miss == 0:
+            break
+        print(f"  faltam {miss} amostras, a pedir outra vez ({n}/{MAX_PASSES})...")
+        await asyncio.sleep(0.5)
+        raw += await dump(client, stop_car=False)
+    return raw
 
 
 async def run():
@@ -222,7 +343,7 @@ async def run():
                 if key in ('1', '2', '+', '-'):
                     await client.write_gatt_char(UART_UUID, key.encode(), response=False)
                 if key == 't':
-                    raw = await dump(client)
+                    raw = await dump_passes(client)
                     break
                 await asyncio.sleep(0.05)
         finally:

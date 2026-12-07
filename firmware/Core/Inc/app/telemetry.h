@@ -11,16 +11,17 @@
 #include <stdint.h>
 #include <stdbool.h>
 
+#define TELEM_SCALE_W    100.0f    
+#define TELEM_SCALE_POS  100.0f    
+#define TELEM_SCALE_VBAT 1000.0f 
+#define TELEM_SCALE_IR 1000.0f 
+
 struct telem
 {
-	uint32_t sample;
-	float w_target_right;
-	float w_target_left;
-	float w_right;
-	float w_left;
-	float volt_right;
-	float volt_left;
-	float v_bat;
+    uint16_t sample;
+    int16_t  ir[5];       // normalizedADC[0..4] x1000
+    int16_t  position;    // x100
+    int16_t  w_car_ref;   // rad/s x100
 };
 
 void telemetry_write (struct telem *telemetry);

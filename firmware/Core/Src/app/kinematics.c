@@ -6,6 +6,7 @@
  */
 
 #include <app/kinematics.h>
+#include "app/speed_profile.h"
 #include <math.h>
 
 #define WHEELBASE_M 0.09f
@@ -21,6 +22,7 @@ void kinematics(volatile struct WheelVelocities *w_wheel_target  ,float v_ref, f
 	if (v_ref_max < 0.0f) v_ref_max = 0.0f;
 
 	if(v_ref > v_ref_max) v_ref = v_ref_max;
+	v_ref = ramp_velocity(v_ref);
 
 	w_wheel_target->right = (v_ref + rotation_component) / WHEEL_RADIUS_M;
 	w_wheel_target->left = (v_ref - rotation_component) / WHEEL_RADIUS_M;

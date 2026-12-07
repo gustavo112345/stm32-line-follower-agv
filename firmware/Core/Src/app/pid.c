@@ -9,9 +9,9 @@
 
 volatile struct PID_parameters PID_angular =
 {
-		.kp = 0.5f,
+		.kp = 0.30f,
 		.ki = 0.0f,
-		.kd = 1.0f,
+		.kd = 0.5f,
 		.integral = 0.0f,
 		.prev_error = 0.0f,
 		.max_value = 12.0f,

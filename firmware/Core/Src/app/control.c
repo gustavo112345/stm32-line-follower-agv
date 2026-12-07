@@ -48,7 +48,7 @@ void control_update(void)
 		position = update_line_position(bufferADC,normalizedADC);
 		w_car_ref = pid_controller(&PID_angular, position, 0.0f);
 		v_ref = calc_v_ref(normalizedADC);
-		kinematics(&w_wheel_target, ramp_velocity(v_ref), w_car_ref);
+		kinematics(&w_wheel_target, v_ref, w_car_ref);
 		ff_right = feedforward(w_wheel_target.right, K_RIGHT, V0_RIGHT);
 		ff_left = feedforward(w_wheel_target.left, K_LEFT, V0_LEFT);
 		PID_right_motor.max_value =  v_bat - ff_right;
@@ -80,13 +80,11 @@ void control_stop(void)
 
 void log_telemetry(void)
 {
-	telemetry.w_target_right = w_wheel_target.right;
-	telemetry.w_target_left = w_wheel_target.left;
-	telemetry.w_right = encoders.w_wheel[RIGHT_MOTOR];
-	telemetry.w_left = encoders.w_wheel[LEFT_MOTOR];
-	telemetry.volt_right = right_motor_volt;
-	telemetry.volt_left = left_motor_volt;
-	telemetry.v_bat = v_bat;
+	for (int i = 0; i < 5; i++)
+	{
+		telemetry.ir[i] = (int16_t)(normalizedADC[i] * TELEM_SCALE_IR);
+	}
+	telemetry.position  = (int16_t)(position  * TELEM_SCALE_POS);
+	telemetry.w_car_ref = (int16_t)(w_car_ref * TELEM_SCALE_W);
 	telemetry_write(&telemetry);
 }
-

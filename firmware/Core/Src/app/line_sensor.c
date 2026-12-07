@@ -11,9 +11,11 @@
 
 float update_line_position(volatile uint16_t *bufferADC, volatile float *normalizedADC)
 {
-	static const float min_adc_read[N_SENSORS] = {1200.0f, 1000.0f, 1100.0f, 1000.0f, 1400.0f};
+	static const float min_adc_read[N_SENSORS] = {1700.0f, 1400.0f, 1500.0f, 1600.0f, 1900.0f};
 	static const float weights[N_SENSORS] = {-32.0f, -16.0f, 0.0f, 16.0f, 32.0f};
-	static float last_position;
+	static float escape_side;
+	static float prev_position;
+	static uint8_t count;
 	float sum = 0.0f;
 	float weight_sum = 0.0f;
 
@@ -34,16 +36,21 @@ float update_line_position(volatile uint16_t *bufferADC, volatile float *normali
 		weight_sum += (normalized * weights[i]);
 	}
 
-	if(sum < 0.4f)
+	if(sum < 0.15f)
 	{
-		if (last_position > 0.0f) return 32.0f;
-		if (last_position < 0.0f) return -32.0f;
-		return 0.0f;
+		if(count < 6) count++;
+		if(count >= 6) 
+		{
+			if (escape_side > 0.0f) return 32.0f;
+			if (escape_side < 0.0f) return -32.0f;
+			return 0.0f;
+		}
+		return prev_position;
 	}
-
+	count = 0;
 	float position = weight_sum / sum;
-	last_position = position;
-	//if(position > 16.0f || position < -16.0f) last_position = position;
+	prev_position = position;
+	if (position > 12.0f || position < -12.0f) escape_side = position;
 
 	return position;
 }
