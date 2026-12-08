@@ -24,12 +24,10 @@
 #include "app/control.h"
 #include "app/telemetry.h"
 
-//#include "system_stm32f4xx.h"
 #include "core_cm4.h"
 #include <stdio.h>
 #include <stdint.h>
 
-//float v_ref = 0.75f;
 uint8_t bufferMSG[250];
 uint32_t prevTick = 0;
 

@@ -8,50 +8,70 @@
 #include "app/line_sensor.h"
 
 #define MAX_ADC_READ 3900.0f
+#define DEADZONE 0.1f
+#define CYCLES_TO_ESCAPE 6
+#define MAX_POSITION 32.0f
+#define ESCAPE_THRESHOLD 12.0f
+#define MIN_LINE_SUM 0.15f
 
-float update_line_position(volatile uint16_t *bufferADC, volatile float *normalizedADC)
+static const float min_adc_read[N_SENSORS] = {1700.0f, 1400.0f, 1500.0f, 1600.0f, 1900.0f};
+static const float weights[N_SENSORS] = {-32.0f, -16.0f, 0.0f, 16.0f, 32.0f};
+static enum line_side escape_side = SIDE_NONE;
+static float prev_position;
+static uint8_t count;
+
+static void process_sensors(volatile uint16_t *bufferADC, volatile float *normalizedADC, float *sum, float *weight_sum)
 {
-	static const float min_adc_read[N_SENSORS] = {1700.0f, 1400.0f, 1500.0f, 1600.0f, 1900.0f};
-	static const float weights[N_SENSORS] = {-32.0f, -16.0f, 0.0f, 16.0f, 32.0f};
-	static float escape_side;
-	static float prev_position;
-	static uint8_t count;
-	float sum = 0.0f;
-	float weight_sum = 0.0f;
+	*sum = 0.0f;
+	*weight_sum = 0.0f;
 
 	for(enum IR_sensor_array i = IR_FAR_RIGHT; i < N_SENSORS; i++)
 	{
 		float normalized = (MAX_ADC_READ - bufferADC[i]) / (MAX_ADC_READ - min_adc_read[i]);
 
-		if(normalized < 0.1f)  // deadzone para eliminar ruido branco
-		{
-			normalized = 0.0f;
-		}
-		else if(normalized > 1.0f)
-		{
-			normalized = 1.0f;
-		}
+		if(normalized < DEADZONE) normalized = 0.0f;
+		else if(normalized > 1.0f) normalized = 1.0f;
+		
 		normalizedADC[i] = normalized;
-		sum += normalized;
-		weight_sum += (normalized * weights[i]);
+		*sum += normalized;
+		*weight_sum += (normalized * weights[i]);
 	}
+}
 
-	if(sum < 0.15f)
+float update_line_position(volatile uint16_t *bufferADC, volatile float *normalizedADC)
+{
+	float sum, weight_sum;
+
+	process_sensors(bufferADC, normalizedADC, &sum, &weight_sum);
+	if(sum < MIN_LINE_SUM)
 	{
-		if(count < 6) count++;
-		if(count >= 6) 
+		if(count < CYCLES_TO_ESCAPE) count++;
+		if(count >= CYCLES_TO_ESCAPE) 
 		{
-			if (escape_side > 0.0f) return 32.0f;
-			if (escape_side < 0.0f) return -32.0f;
-			return 0.0f;
+			switch (escape_side) 
+			{
+				case SIDE_RIGHT: return -MAX_POSITION;
+				case SIDE_LEFT: return MAX_POSITION;
+				default: return 0.0f;
+			}
 		}
 		return prev_position;
 	}
 	count = 0;
+
 	float position = weight_sum / sum;
 	prev_position = position;
-	if (position > 12.0f || position < -12.0f) escape_side = position;
+
+	if (position < -ESCAPE_THRESHOLD) escape_side = SIDE_RIGHT;
+	else if (position > ESCAPE_THRESHOLD) escape_side = SIDE_LEFT;
 
 	return position;
+}
+
+void line_sensor_reset(void)
+{
+	escape_side = SIDE_NONE;
+	prev_position = 0.0f;
+	count = 0;
 }
 

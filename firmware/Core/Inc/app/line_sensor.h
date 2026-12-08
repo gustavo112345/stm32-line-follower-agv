@@ -21,6 +21,14 @@ enum IR_sensor_array
 	N_SENSORS
 };
 
+enum line_side
+{
+	SIDE_NONE,
+	SIDE_LEFT,
+	SIDE_RIGHT
+};
+
 float update_line_position(volatile uint16_t *bufferADC, volatile float *normalizedADC);
+void line_sensor_reset(void);
 
 #endif /* LINE_SENSOR_H_ */

@@ -45,7 +45,7 @@ void control_update(void)
 
 	if(is_Running)
 	{
-		position = update_line_position(bufferADC,normalizedADC);
+		position = update_line_position(bufferADC, normalizedADC);
 		w_car_ref = pid_controller(&PID_angular, position, 0.0f);
 		v_ref = calc_v_ref(normalizedADC);
 		kinematics(&w_wheel_target, v_ref, w_car_ref);
@@ -64,6 +64,7 @@ void control_update(void)
 
 void control_start(void)
 {
+	line_sensor_reset();
 	ramp_reset();
 	pid_reset(&PID_angular);
 	pid_reset(&PID_right_motor);
