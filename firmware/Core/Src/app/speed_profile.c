@@ -5,51 +5,52 @@
  *      Author: gubber
  */
 
+#include "drivers/hw_timers.h"
 #include "app/speed_profile.h"
+#include "app/line_sensor.h"
 
 #define SAMPLE_TIME_S ((DT_MS) / 1000.0f)
 #define V_START 0.25f
 #define ACCEL_START 0.75f
 #define ACCEL 3.0f
 #define CYCLES_TO_SLOW 3
-#define V_BASE 1.00f
+#define V_CRUISE 1.05f
 #define V_SHARP_CURVE 0.70f
-#define OUTER_THRESHOLD 0.5f
+#define LINE_DETECT_THRESH 0.5f
 
 static float v = V_START;
-static bool start = true;
+static bool first_launch = true;
 
 void ramp_reset(void)
 {
 	v = V_START;
-	start = true;
+	first_launch = true;
 }
 
 float ramp_velocity(float v_ref)
 {
-	if (start == true) v += ACCEL_START * SAMPLE_TIME_S;
+	if(first_launch) v += ACCEL_START * SAMPLE_TIME_S;
 	else  v += ACCEL * SAMPLE_TIME_S;
 
 	if(v >= v_ref)
 	{
 		v = v_ref;
-		start = false;
+		first_launch = false;
 	}
 
 	return v;
 }
 
-float calc_v_ref(volatile float *normalizedADC)
+float select_speed(volatile float *normalizedADC)
 {
-	float v_ref = V_BASE;
 	static uint8_t count;
 
-	if((normalizedADC[IR_FAR_RIGHT] > OUTER_THRESHOLD) || (normalizedADC[IR_FAR_LEFT] > OUTER_THRESHOLD))
+	if((normalizedADC[IR_FAR_RIGHT] > LINE_DETECT_THRESH) || (normalizedADC[IR_FAR_LEFT] > LINE_DETECT_THRESH))
 	{	
 		if(count < CYCLES_TO_SLOW) count ++;
-		if(count >= CYCLES_TO_SLOW) v_ref = V_SHARP_CURVE;
+		if(count >= CYCLES_TO_SLOW) return V_SHARP_CURVE;
 	}
 	else count = 0;
 
-	return v_ref;
+	return V_CRUISE;
 }

@@ -8,8 +8,6 @@
 #ifndef ENCODER_H_
 #define ENCODER_H_
 
-#include "drivers/hw_timers.h"
-#include "stm32f411xe.h"
 #include <stdint.h>
 
 enum dir_motor

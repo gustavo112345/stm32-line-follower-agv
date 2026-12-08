@@ -14,7 +14,6 @@
 #include "app/kinematics.h"
 #include "app/apply_pwm.h"
 #include "app/speed_profile.h"
-#include "app/motor_test.h"
 #include "app/motor_models.h"
 
 volatile bool is_Running = false;
@@ -47,7 +46,7 @@ void control_update(void)
 	{
 		position = update_line_position(bufferADC, normalizedADC);
 		w_car_ref = pid_controller(&PID_angular, position, 0.0f);
-		v_ref = calc_v_ref(normalizedADC);
+		v_ref = select_speed(normalizedADC);
 		kinematics(&w_wheel_target, v_ref, w_car_ref);
 		ff_right = feedforward(w_wheel_target.right, K_RIGHT, V0_RIGHT);
 		ff_left = feedforward(w_wheel_target.left, K_LEFT, V0_LEFT);

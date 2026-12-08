@@ -6,10 +6,13 @@
  */
 
 #include "app/battery.h"
+#include "app/filters.h"
+#include <stdbool.h>
 
 #define BAT_MAX_VOLTAGE 8.40f
 #define ADC_CH_VBAT 5
 #define ADC_CALIB_MAX 3262.0f
+#define EMA_ALPHA 0.01f
 
 const struct Battery batteryLUT[] =
 {
@@ -27,15 +30,16 @@ const struct Battery batteryLUT[] =
 float bat_voltage(volatile uint16_t *bufferADC)
 {
 	static float filtered_adc = 0.0f;
-	float bat_voltage;
+	static bool initialized= false;
 
-	if(filtered_adc == 0.0f)
+	if(!initialized)
 	{
 		filtered_adc = bufferADC[ADC_CH_VBAT];
+		initialized = true;
 	}
 
-	filtered_adc = (0.01f * bufferADC[ADC_CH_VBAT]) + (0.99f * filtered_adc);
-	return bat_voltage = (filtered_adc * BAT_MAX_VOLTAGE) / ADC_CALIB_MAX;
+	filtered_adc = ema_filter(bufferADC[ADC_CH_VBAT], filtered_adc, EMA_ALPHA);
+	return (filtered_adc * BAT_MAX_VOLTAGE) / ADC_CALIB_MAX;
 }
 
 uint8_t bat_percent(const struct Battery *batteryLUT,float bat_voltage,uint8_t n)

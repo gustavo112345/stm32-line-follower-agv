@@ -7,6 +7,7 @@
 
 #include "app/encoder.h"
 #include "app/filters.h"
+#include "drivers/hw_timers.h"
 
 #define ENCODER_PPR 836.0f
 #define SAMPLE_TIME_S ((DT_MS) / 1000.0f)
