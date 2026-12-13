@@ -10,7 +10,7 @@
 #define MAX_ADC_READ 3900.0f
 #define DEADZONE 0.1f
 #define CYCLES_TO_ESCAPE 6
-#define MAX_POSITION 32.0f
+#define MAX_POSITION 25.0f
 #define ESCAPE_THRESHOLD 12.0f
 #define MIN_LINE_SUM 0.15f
 

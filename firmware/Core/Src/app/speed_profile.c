@@ -14,7 +14,7 @@
 #define ACCEL_START 0.75f
 #define ACCEL 3.0f
 #define CYCLES_TO_SLOW 3
-#define V_CRUISE 1.05f
+#define V_CRUISE 1.00f
 #define V_SHARP_CURVE 0.70f
 #define LINE_DETECT_THRESH 0.5f
 
