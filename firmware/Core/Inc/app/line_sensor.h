@@ -11,6 +11,8 @@
 #include <stdint.h>
 #include <stdbool.h>
 
+#define MAX_POSITION 32.0f
+
 enum IR_sensor_array
 {
 	IR_FAR_RIGHT,
@@ -27,6 +29,8 @@ enum line_side
 	SIDE_LEFT,
 	SIDE_RIGHT
 };
+
+extern bool position_valid;
 
 float update_line_position(volatile uint16_t *bufferADC, volatile float *normalizedADC);
 void line_sensor_reset(void);

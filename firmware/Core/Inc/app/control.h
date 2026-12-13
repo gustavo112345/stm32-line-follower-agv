@@ -16,6 +16,7 @@ void TIM1_BRK_TIM9_IRQHandler(void);
 void control_update(void);
 void control_start(void);
 void control_stop(void);
-void log_telemetry(void);
+void log_telemetry_motors(void);
+void log_telemetry_position(void);
 
 #endif /* CONTROL_H_ */

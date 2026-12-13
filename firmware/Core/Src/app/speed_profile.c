@@ -12,10 +12,10 @@
 #define SAMPLE_TIME_S ((DT_MS) / 1000.0f)
 #define V_START 0.25f
 #define ACCEL_START 0.75f
-#define ACCEL 3.0f
-#define CYCLES_TO_SLOW 3
-#define V_CRUISE 1.05f
-#define V_SHARP_CURVE 0.70f
+#define ACCEL 2.5f
+#define CYCLES_TO_SLOW 2
+#define V_CRUISE 0.85f
+#define V_SHARP_CURVE 0.7f
 #define LINE_DETECT_THRESH 0.5f
 
 static float v = V_START;

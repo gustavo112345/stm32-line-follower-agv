@@ -4,11 +4,17 @@ em 't', para o carro, pede o buffer gravado no STM32 e mostra os graficos.
 
 Teclas:  1 = arrancar   2 = parar   + / - = velocidade   t = enviar telemetria   q = sair
 
-Os bytes recebidos ficam num .bin. Para os voltar a processar sem o carro:
-    python telemetry_plot.py telem_AAAAMMDD_HHMMSS.bin
+Uso:
+    python3 telemetry_plot.py -m            telemetria dos motores (rodas, bateria, PD)
+    python3 telemetry_plot.py -p            telemetria da posicao (5 sensores IR, PD)
+    python3 telemetry_plot.py -m -n 1       so 1 passagem (mais rapido, perde algumas amostras)
+    python3 telemetry_plot.py -m telem_AAAAMMDD_HHMMSS.bin
+                                            volta a processar uma captura antiga
+
+O modo tem de bater com a struct telem que esta gravada no firmware.
 
 Formato de cada amostra (16 bytes, little-endian), igual a struct telem
-(modo 'normal'; o modo 'sensores' esta descrito junto do MODE, mais abaixo):
+(modo motors; o modo position esta descrito no dicionario MODES, mais abaixo):
     uint16 sample
     int16  w_target_right, w_target_left, w_right, w_left   (rad/s x100)
     uint16 v_bat                                            (V x1000)
@@ -37,27 +43,43 @@ else:
 MAC_ADDRESS = "20:D1:01:79:78:0B"
 UART_UUID = "0000ffe1-0000-1000-8000-00805f9b34fb"
 
-# MODE escolhe o formato, que tem de bater com a struct telem do firmware:
-#   'normal'   -> rodas, bateria, position e w_car_ref
-#   'sensores' -> as 5 leituras normalizadas dos IR, position e w_car_ref
-MODE = 'sensores'
+# Formatos de cada modo, iguais a struct telem do firmware.
+# As escalas sao as TELEM_SCALE_* do telemetry.h (ordem dos campos depois do sample).
+MODES = {
+    'motors': {
+        'fmt': '<H4hH2h',
+        'fields': ['sample', 'w_target_right', 'w_target_left', 'w_right', 'w_left',
+                   'v_bat', 'position', 'w_car_ref'],
+        'scales': (100.0, 100.0, 100.0, 100.0, 1000.0, 100.0, 100.0),
+    },
+    'position': {
+        'fmt': '<H7h',
+        'fields': ['sample', 'ir0', 'ir1', 'ir2', 'ir3', 'ir4', 'position', 'w_car_ref'],
+        'scales': (1000.0,) * 5 + (100.0, 100.0),
+    },
+}
 
-if MODE == 'sensores':
-    SAMPLE_FMT = '<H7h'
-    FIELDS = ['sample', 'ir0', 'ir1', 'ir2', 'ir3', 'ir4', 'position', 'w_car_ref']
-    SCALES = (1000.0,) * 5 + (100.0, 100.0)
-else:
-    SAMPLE_FMT = '<H4hH2h'
-    FIELDS = ['sample', 'w_target_right', 'w_target_left', 'w_right', 'w_left',
-              'v_bat', 'position', 'w_car_ref']
-    # Escalas iguais as TELEM_SCALE_* do telemetry.h (ordem dos campos depois do sample)
-    SCALES = (100.0, 100.0, 100.0, 100.0, 1000.0, 100.0, 100.0)
-SAMPLE_SIZE = struct.calcsize(SAMPLE_FMT)      # 16 nos dois modos
+# Preenchidos pelo set_mode() a partir dos argumentos da linha de comandos
+MODE = None
+SAMPLE_FMT = None
+FIELDS = None
+SCALES = None
+SAMPLE_SIZE = None
+
+
+def set_mode(mode):
+    global MODE, SAMPLE_FMT, FIELDS, SCALES, SAMPLE_SIZE
+    MODE = mode
+    SAMPLE_FMT = MODES[mode]['fmt']
+    FIELDS = MODES[mode]['fields']
+    SCALES = MODES[mode]['scales']
+    SAMPLE_SIZE = struct.calcsize(SAMPLE_FMT)   # 16 nos dois modos
+
 DT = 0.005                                      # 5 ms entre amostras
 MIN_RUN = 4            # amostras seguidas para aceitar um bloco
 BUFFER_SIZE = 2000     # igual ao BUFFER_SIZE do telemetry.c
 IDLE_TIMEOUT = 2.0      # s sem chegar nada -> acabou
-MAX_PASSES = 2          # quantas vezes pede o buffer (o STM32 guarda-o ate voltar a arrancar)
+MAX_PASSES = 2          # por defeito; muda-se com -n (o STM32 guarda o buffer ate voltar a arrancar)
 MAX_TIMEOUT = 120.0     # s no maximo para o envio todo
 
 # Linha de estado que o main manda a cada 100 ms: "%d,%f,%u\n"
@@ -259,7 +281,7 @@ def plot_sensores(samples, png_path):
 
 
 def plot(samples, png_path):
-    if MODE == 'sensores':
+    if MODE == 'position':
         plot_sensores(samples, png_path)
         return
 
@@ -380,12 +402,36 @@ def process(raw):
     plot(samples, png_path)
 
 
+def parse_args():
+    import argparse
+    ap = argparse.ArgumentParser(description="Telemetria do AGV por BLE (JDY-23).")
+    modo = ap.add_mutually_exclusive_group(required=True)
+    modo.add_argument('-m', '--motors', action='store_const', dest='mode', const='motors',
+                      help="rodas (alvo e medida), bateria, position e w_car_ref")
+    modo.add_argument('-p', '--position', action='store_const', dest='mode', const='position',
+                      help="5 sensores IR normalizados, position e w_car_ref")
+    ap.add_argument('-n', '--passes', type=int, default=MAX_PASSES,
+                    help=f"quantas vezes pede o buffer (por defeito {MAX_PASSES})")
+    ap.add_argument('bin', nargs='?',
+                    help="ficheiro .bin antigo para voltar a processar (sem ligar ao carro)")
+    args = ap.parse_args()
+    if args.passes < 1:
+        ap.error("-n tem de ser pelo menos 1")
+    return args
+
+
 if __name__ == "__main__":
-    # python telemetry_plot.py ficheiro.bin  -> volta a processar uma captura antiga
-    if len(sys.argv) > 1:
-        with open(sys.argv[1], 'rb') as f:
+    args = parse_args()
+    set_mode(args.mode)
+    MAX_PASSES = args.passes
+
+    # Com um .bin, volta a processar uma captura antiga
+    if args.bin:
+        with open(args.bin, 'rb') as f:
             process(f.read())
         sys.exit(0)
+
+    print(f"Modo: {MODE} | passagens: {MAX_PASSES}")
 
     try:
         data = asyncio.run(run())

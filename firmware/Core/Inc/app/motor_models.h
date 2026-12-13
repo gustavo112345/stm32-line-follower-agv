@@ -7,11 +7,16 @@
 #ifndef MOTOR_MODELS_H_
 #define MOTOR_MODELS_H_
 
-#define K_RIGHT 0.1033f
-#define K_LEFT 0.1095f
-#define V0_RIGHT 0.624f
-#define V0_LEFT 0.805f
+struct MotorVoltages
+{
+	float right;
+	float left;
+};
 
-float feedforward(float w, float K, float V0);
+extern struct WheelVelocities w_wheel_max;
+extern struct MotorVoltages ff;
+
+void motors_max_w(struct WheelVelocities *w_wheel_max, float v_bat);
+void motors_feedforward(struct MotorVoltages *ff, volatile struct WheelVelocities *w_wheel_target);
 
 #endif /* MOTOR_MODELS_H_ */

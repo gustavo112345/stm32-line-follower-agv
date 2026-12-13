@@ -17,6 +17,7 @@ struct WheelVelocities
 };
 
 extern volatile struct WheelVelocities w_wheel_target;
-void kinematics(volatile struct WheelVelocities *w_wheel_target ,float v_ref, float w_car_ref);
+void kinematics(volatile struct WheelVelocities *w_wheel_target, struct WheelVelocities *w_wheel_max, float v_ref, float w_car_ref);
+float w_max_car(struct WheelVelocities *w_wheel_max);
 
 #endif /* KINEMATICS_H_ */

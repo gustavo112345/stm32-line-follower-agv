@@ -19,9 +19,7 @@
 struct telem
 {
     uint16_t sample;
-    int16_t  ir[5];       // normalizedADC[0..4] x1000
-    int16_t  position;    // x100
-    int16_t  w_car_ref;   // rad/s x100
+    int16_t data[7];
 };
 
 void telemetry_write (struct telem *telemetry);
