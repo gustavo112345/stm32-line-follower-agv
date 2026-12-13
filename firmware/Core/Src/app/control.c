@@ -58,7 +58,7 @@ void control_update(void)
 		right_motor_volt = ff.right + pid_controller(&PID_right_motor, encoders.w_wheel[RIGHT_MOTOR], w_wheel_target.right);
 		left_motor_volt = ff.left + pid_controller(&PID_left_motor, encoders.w_wheel[LEFT_MOTOR], w_wheel_target.left);
 		apply_pwm(right_motor_volt, left_motor_volt, v_bat);
-		log_telemetry_position();
+		log_telemetry_motors();
 	}
 }
 
