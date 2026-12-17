@@ -13,13 +13,8 @@
 #define CYCLES_TO_ESCAPE 6
 #define ESCAPE_THRESHOLD 12.0f
 #define MIN_LINE_SUM 0.15f
-#define LIT_TH              0.3f
-#define DARK_TH             0.1f
-#define CLEAN_SUM_MAX       1.4f
-#define CROSS_CLEAR_CYCLES  4
-
-static bool    in_crossing = false;
-static uint8_t clear_count = 0;
+#define MAX_POSITION 25.0f
+#define LINE_DETECT_THRESH 0.5f
 
 static const float min_adc_read[N_SENSORS] = {1700.0f, 1400.0f, 1500.0f, 1600.0f, 1900.0f};
 static const float weights[N_SENSORS] = {-32.0f, -16.0f, 0.0f, 16.0f, 32.0f};
@@ -28,6 +23,7 @@ static float prev_position;
 static uint8_t count;
 static bool was_visible = false;
 bool position_valid = false;
+static bool curve = false;
 
 static void process_sensors(volatile uint16_t *bufferADC, volatile float *normalizedADC, float *sum, float *weight_sum)
 {
@@ -47,16 +43,6 @@ static void process_sensors(volatile uint16_t *bufferADC, volatile float *normal
 	}
 }
 
-static bool crossing_pattern(volatile float *n)
-{
-    bool l0 = n[0] > LIT_TH, l1 = n[1] > LIT_TH, l2 = n[2] > LIT_TH;
-    bool l3 = n[3] > LIT_TH, l4 = n[4] > LIT_TH;
-
-    bool gap  = (l2 && l0 && n[1] < DARK_TH) || (l2 && l4 && n[3] < DARK_TH);
-    bool both = (l0 || l1) && (l3 || l4);
-    return gap || both;
-}
-
 float update_line_position(volatile uint16_t *bufferADC, volatile float *normalizedADC)
 {
     float sum, weight_sum;
@@ -64,8 +50,6 @@ float update_line_position(volatile uint16_t *bufferADC, volatile float *normali
 
     if (sum < MIN_LINE_SUM)
     {
-		in_crossing = false;
-		clear_count = 0;
         position_valid = false;
         was_visible = false;
         if (count < CYCLES_TO_ESCAPE) count++;
@@ -88,29 +72,21 @@ float update_line_position(volatile uint16_t *bufferADC, volatile float *normali
     float position = weight_sum / sum;
     prev_position = position;
 
-    /* deteção de cruzamento */
-    if (crossing_pattern(normalizedADC))
-    {
-        in_crossing = true;
-        clear_count = 0;
-    }
-    else if (in_crossing)
-    {
-        if (fabsf(position) < ESCAPE_THRESHOLD && sum < CLEAN_SUM_MAX)
-        {
-            if (++clear_count >= CROSS_CLEAR_CYCLES) in_crossing = false;
-        }
-        else clear_count = 0;
-    }
-
-    /* só fora de cruzamento é que a linha diz para que lado fugir */
-    if (!in_crossing)
-    {
-        if (position < -ESCAPE_THRESHOLD)      escape_side = SIDE_RIGHT;
-        else if (position > ESCAPE_THRESHOLD)  escape_side = SIDE_LEFT;
-    }
+    curve = (normalizedADC[IR_FAR_RIGHT] > LINE_DETECT_THRESH) || (normalizedADC[IR_FAR_LEFT] > LINE_DETECT_THRESH);
+    if (position < -ESCAPE_THRESHOLD) escape_side = SIDE_RIGHT;
+    else if (position > ESCAPE_THRESHOLD) escape_side = SIDE_LEFT;
 
     return position;
+}
+
+bool detect_curve(void)
+{
+    return curve;
+}
+
+bool detect_straight(void)
+{
+    return was_visible && (fabsf(prev_position) < ESCAPE_THRESHOLD);
 }
 
 void line_sensor_reset(void)
@@ -120,7 +96,5 @@ void line_sensor_reset(void)
 	count = 0;
 	was_visible = false;
 	position_valid = false;
-	    in_crossing = false;
-    clear_count = 0;
 }
 

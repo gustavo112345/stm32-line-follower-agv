@@ -16,7 +16,6 @@
 #define CYCLES_TO_SLOW 2
 #define V_CRUISE 0.50f
 #define V_SHARP_CURVE 0.7f
-#define LINE_DETECT_THRESH 0.5f
 
 static float v = V_START;
 static bool first_launch = true;
@@ -41,11 +40,11 @@ float ramp_velocity(float v_ref)
 	return v;
 }
 
-float select_speed(volatile float *normalizedADC)
+float select_speed(void)
 {
 	static uint8_t count;
 
-	if((normalizedADC[IR_FAR_RIGHT] > LINE_DETECT_THRESH) || (normalizedADC[IR_FAR_LEFT] > LINE_DETECT_THRESH))
+	if(detect_curve())
 	{	
 		if(count < CYCLES_TO_SLOW) count ++;
 		if(count >= CYCLES_TO_SLOW) return V_SHARP_CURVE;

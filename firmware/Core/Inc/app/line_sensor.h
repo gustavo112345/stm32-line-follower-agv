@@ -8,10 +8,9 @@
 #ifndef LINE_SENSOR_H_
 #define LINE_SENSOR_H_
 
+
 #include <stdint.h>
 #include <stdbool.h>
-
-#define MAX_POSITION 32.0f
 
 enum IR_sensor_array
 {
@@ -34,5 +33,7 @@ extern bool position_valid;
 
 float update_line_position(volatile uint16_t *bufferADC, volatile float *normalizedADC);
 void line_sensor_reset(void);
+bool detect_curve(void);
+bool detect_straight(void);
 
 #endif /* LINE_SENSOR_H_ */

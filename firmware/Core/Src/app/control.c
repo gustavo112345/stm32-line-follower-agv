@@ -47,10 +47,10 @@ void control_update(void)
 		motors_max_w(&w_wheel_max, v_bat);
 		w_lim = w_max_car(&w_wheel_max);
 		pid_set_limits(&PID_angular, -w_lim, w_lim);
-		pid_schedule_kp(&PID_angular, position, MAX_POSITION);
+		pid_schedule_kp(&PID_angular);
 		if(!position_valid) pid_skip_derivative(&PID_angular, position, 0.0f);
 		w_car_ref = pid_controller(&PID_angular, position, 0.0f);
-		v_ref = select_speed(normalizedADC);
+		v_ref = select_speed();
 		kinematics(&w_wheel_target, &w_wheel_max, v_ref, w_car_ref);
 		motors_feedforward(&ff, &w_wheel_target);
 		pid_set_limits(&PID_right_motor, -v_bat - ff.right, v_bat - ff.right);

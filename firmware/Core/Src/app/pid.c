@@ -7,13 +7,15 @@
 
 #include "app/pid.h"
 #include "app/filters.h"
-#include <math.h>
+#include "app/line_sensor.h"
 
-#define KP_MIN_ANGULAR 0.25f
+#define KP_DEFAULT 0.34f
+#define KP_STRAIGHT 0.30f
+#define KP_CURVE 0.375f
 
 volatile struct PID_parameters PID_angular =
 {
-		.kp = KP_MIN_ANGULAR,
+		.kp = KP_DEFAULT,
 		.ki = 0.0f,
 		.kd = 0.2f,
 		.integral = 0.0f,
@@ -89,8 +91,34 @@ float pid_controller(volatile struct PID_parameters *param, float current_value,
 	return output;
 }
 
-void pid_schedule_kp(volatile struct PID_parameters *param, float position, float max_pos)
+void pid_schedule_kp(volatile struct PID_parameters *param)
 {
-	param->kp = 0.30f;
-	//param->kp = KP_MIN_ANGULAR + ((param->max_value / max_pos) - KP_MIN_ANGULAR) * (fabsf(position) / max_pos);
+	static bool in_curve = false;
+	static uint8_t count = 0;
+
+	if(!in_curve)
+	{
+		if(detect_curve()) count ++;
+		else count = 0;
+
+		if(count >= 2)
+		{
+			in_curve = true;
+			count = 0;
+		}
+	}
+	else
+	{
+		if(detect_straight()) count ++;
+		else count = 0;
+
+		if(count >= 10)
+		{
+			in_curve = false;
+			count = 0;
+		}
+	}
+
+	if(in_curve) param->kp = KP_CURVE;
+	else param->kp = KP_STRAIGHT;
 }

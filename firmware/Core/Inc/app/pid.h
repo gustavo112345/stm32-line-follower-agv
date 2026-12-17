@@ -28,7 +28,7 @@ extern volatile struct PID_parameters PID_left_motor;
 float pid_controller(volatile struct PID_parameters *param, float current_value, float setpoint);
 void pid_reset(volatile struct PID_parameters *param);
 void pid_set_limits(volatile struct PID_parameters *param, float min, float max);
-void pid_schedule_kp(volatile struct PID_parameters *param, float position, float max_pos);
+void pid_schedule_kp(volatile struct PID_parameters *param);
 void pid_skip_derivative(volatile struct PID_parameters *param, float current_value, float setpoint);
 
 #endif /* PID_H_ */
