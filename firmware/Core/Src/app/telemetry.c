@@ -11,8 +11,8 @@
 #include "stm32f411xe.h"
 
 #define BUFFER_SIZE 2000
-#define SEND_PAUSE_MS 60
-#define CHUNK_SAMPLE 1
+#define SEND_PAUSE_MS 30
+#define CHUNK_SAMPLE 8
 
 static struct telem bufferTELEM[BUFFER_SIZE];
 volatile static uint16_t index = 0;

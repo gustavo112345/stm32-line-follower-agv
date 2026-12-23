@@ -11,7 +11,7 @@
 
 #define KP_DEFAULT 0.34f
 #define KP_STRAIGHT 0.30f
-#define KP_CURVE 0.375f
+#define KP_CURVE 0.50f
 
 volatile struct PID_parameters PID_angular =
 {
@@ -21,7 +21,7 @@ volatile struct PID_parameters PID_angular =
 		.integral = 0.0f,
 		.prev_error = 0.0f,
 		.d_filtered = 0.0f,
-		.d_alpha = 0.5f,
+		.d_alpha = 0.6f,
 		.max_value = 17.0f,
 		.min_value = -17.0f,
 };
