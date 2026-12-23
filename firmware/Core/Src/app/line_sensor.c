@@ -6,19 +6,24 @@
  */
 
 #include "app/line_sensor.h"
+#include <math.h>
 
 #define MAX_ADC_READ 3900.0f
 #define DEADZONE 0.1f
 #define CYCLES_TO_ESCAPE 6
-#define MAX_POSITION 25.0f
 #define ESCAPE_THRESHOLD 12.0f
 #define MIN_LINE_SUM 0.15f
+#define MAX_POSITION 25.0f
+#define LINE_DETECT_THRESH 0.5f
 
 static const float min_adc_read[N_SENSORS] = {1700.0f, 1400.0f, 1500.0f, 1600.0f, 1900.0f};
 static const float weights[N_SENSORS] = {-32.0f, -16.0f, 0.0f, 16.0f, 32.0f};
 static enum line_side escape_side = SIDE_NONE;
 static float prev_position;
 static uint8_t count;
+static bool was_visible = false;
+bool position_valid = false;
+static bool curve = false;
 
 static void process_sensors(volatile uint16_t *bufferADC, volatile float *normalizedADC, float *sum, float *weight_sum)
 {
@@ -40,32 +45,48 @@ static void process_sensors(volatile uint16_t *bufferADC, volatile float *normal
 
 float update_line_position(volatile uint16_t *bufferADC, volatile float *normalizedADC)
 {
-	float sum, weight_sum;
+    float sum, weight_sum;
+    process_sensors(bufferADC, normalizedADC, &sum, &weight_sum);
 
-	process_sensors(bufferADC, normalizedADC, &sum, &weight_sum);
-	if(sum < MIN_LINE_SUM)
-	{
-		if(count < CYCLES_TO_ESCAPE) count++;
-		if(count >= CYCLES_TO_ESCAPE) 
-		{
-			switch (escape_side) 
-			{
-				case SIDE_RIGHT: return -MAX_POSITION;
-				case SIDE_LEFT: return MAX_POSITION;
-				default: return 0.0f;
-			}
-		}
-		return prev_position;
-	}
-	count = 0;
+    if (sum < MIN_LINE_SUM)
+    {
+        position_valid = false;
+        was_visible = false;
+        if (count < CYCLES_TO_ESCAPE) count++;
+        if (count >= CYCLES_TO_ESCAPE)
+        {
+            switch (escape_side)
+            {
+                case SIDE_RIGHT: return -MAX_POSITION;
+                case SIDE_LEFT:  return  MAX_POSITION;
+                default:         return 0.0f;
+            }
+        }
+        return prev_position;
+    }
 
-	float position = weight_sum / sum;
-	prev_position = position;
+    position_valid = was_visible;
+    was_visible = true;
+    count = 0;
 
-	if (position < -ESCAPE_THRESHOLD) escape_side = SIDE_RIGHT;
-	else if (position > ESCAPE_THRESHOLD) escape_side = SIDE_LEFT;
+    float position = weight_sum / sum;
+    prev_position = position;
 
-	return position;
+    curve = (normalizedADC[IR_FAR_RIGHT] > LINE_DETECT_THRESH) || (normalizedADC[IR_FAR_LEFT] > LINE_DETECT_THRESH);
+    if (position < -ESCAPE_THRESHOLD) escape_side = SIDE_RIGHT;
+    else if (position > ESCAPE_THRESHOLD) escape_side = SIDE_LEFT;
+
+    return position;
+}
+
+bool detect_curve(void)
+{
+    return curve;
+}
+
+bool detect_straight(void)
+{
+    return was_visible && (fabsf(prev_position) < ESCAPE_THRESHOLD);
 }
 
 void line_sensor_reset(void)
@@ -73,5 +94,7 @@ void line_sensor_reset(void)
 	escape_side = SIDE_NONE;
 	prev_position = 0.0f;
 	count = 0;
+	was_visible = false;
+	position_valid = false;
 }
 

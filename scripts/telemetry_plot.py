@@ -4,11 +4,18 @@ em 't', para o carro, pede o buffer gravado no STM32 e mostra os graficos.
 
 Teclas:  1 = arrancar   2 = parar   + / - = velocidade   t = enviar telemetria   q = sair
 
-Os bytes recebidos ficam num .bin. Para os voltar a processar sem o carro:
-    python telemetry_plot.py telem_AAAAMMDD_HHMMSS.bin
+Uso:
+    python3 telemetry_plot.py -m            telemetria dos motores (rodas, bateria, PD)
+    python3 telemetry_plot.py -p            telemetria da posicao (5 sensores IR, PD)
+    python3 telemetry_plot.py -m -n 1       so 1 passagem (mais rapido, sem votacao)
+    python3 telemetry_plot.py -m telem_AAAAMMDD_HHMMSS_p*.bin
+                                            volta a processar uma captura antiga
+                                            (um .bin por passagem)
+
+O modo tem de bater com a struct telem que esta gravada no firmware.
 
 Formato de cada amostra (16 bytes, little-endian), igual a struct telem
-(modo 'normal'; o modo 'sensores' esta descrito junto do MODE, mais abaixo):
+(modo motors; o modo position esta descrito no dicionario MODES, mais abaixo):
     uint16 sample
     int16  w_target_right, w_target_left, w_right, w_left   (rad/s x100)
     uint16 v_bat                                            (V x1000)
@@ -37,27 +44,43 @@ else:
 MAC_ADDRESS = "20:D1:01:79:78:0B"
 UART_UUID = "0000ffe1-0000-1000-8000-00805f9b34fb"
 
-# MODE escolhe o formato, que tem de bater com a struct telem do firmware:
-#   'normal'   -> rodas, bateria, position e w_car_ref
-#   'sensores' -> as 5 leituras normalizadas dos IR, position e w_car_ref
-MODE = 'sensores'
+# Formatos de cada modo, iguais a struct telem do firmware.
+# As escalas sao as TELEM_SCALE_* do telemetry.h (ordem dos campos depois do sample).
+MODES = {
+    'motors': {
+        'fmt': '<H4hH2h',
+        'fields': ['sample', 'w_target_right', 'w_target_left', 'w_right', 'w_left',
+                   'v_bat', 'position', 'w_car_ref'],
+        'scales': (100.0, 100.0, 100.0, 100.0, 1000.0, 100.0, 100.0),
+    },
+    'position': {
+        'fmt': '<H7h',
+        'fields': ['sample', 'ir0', 'ir1', 'ir2', 'ir3', 'ir4', 'position', 'w_car_ref'],
+        'scales': (1000.0,) * 5 + (100.0, 100.0),
+    },
+}
 
-if MODE == 'sensores':
-    SAMPLE_FMT = '<H7h'
-    FIELDS = ['sample', 'ir0', 'ir1', 'ir2', 'ir3', 'ir4', 'position', 'w_car_ref']
-    SCALES = (1000.0,) * 5 + (100.0, 100.0)
-else:
-    SAMPLE_FMT = '<H4hH2h'
-    FIELDS = ['sample', 'w_target_right', 'w_target_left', 'w_right', 'w_left',
-              'v_bat', 'position', 'w_car_ref']
-    # Escalas iguais as TELEM_SCALE_* do telemetry.h (ordem dos campos depois do sample)
-    SCALES = (100.0, 100.0, 100.0, 100.0, 1000.0, 100.0, 100.0)
-SAMPLE_SIZE = struct.calcsize(SAMPLE_FMT)      # 16 nos dois modos
+# Preenchidos pelo set_mode() a partir dos argumentos da linha de comandos
+MODE = None
+SAMPLE_FMT = None
+FIELDS = None
+SCALES = None
+SAMPLE_SIZE = None
+
+
+def set_mode(mode):
+    global MODE, SAMPLE_FMT, FIELDS, SCALES, SAMPLE_SIZE
+    MODE = mode
+    SAMPLE_FMT = MODES[mode]['fmt']
+    FIELDS = MODES[mode]['fields']
+    SCALES = MODES[mode]['scales']
+    SAMPLE_SIZE = struct.calcsize(SAMPLE_FMT)   # 16 nos dois modos
+
 DT = 0.005                                      # 5 ms entre amostras
 MIN_RUN = 4            # amostras seguidas para aceitar um bloco
 BUFFER_SIZE = 2000     # igual ao BUFFER_SIZE do telemetry.c
 IDLE_TIMEOUT = 2.0      # s sem chegar nada -> acabou
-MAX_PASSES = 2          # quantas vezes pede o buffer (o STM32 guarda-o ate voltar a arrancar)
+MAX_PASSES = 3          # por defeito; muda-se com -n (o STM32 guarda o buffer ate voltar a arrancar)
 MAX_TIMEOUT = 120.0     # s no maximo para o envio todo
 
 # Linha de estado que o main manda a cada 100 ms: "%d,%f,%u\n"
@@ -259,7 +282,7 @@ def plot_sensores(samples, png_path):
 
 
 def plot(samples, png_path):
-    if MODE == 'sensores':
+    if MODE == 'position':
         plot_sensores(samples, png_path)
         return
 
@@ -293,30 +316,46 @@ def plot(samples, png_path):
     plt.show()
 
 
-def missing_count(raw):
-    samples = parse_samples(raw)
-    if not samples:
-        return None
-    return (samples[-1][0] - samples[0][0] + 1) - len(samples)
+def vote_samples(raws):
+    """Junta as passagens por votacao.
+
+    O JDY-23 perde bytes espalhados. Uma amostra pode faltar numa passagem ou
+    chegar corrompida (o numero 'sample' bate certo mas os valores nao).
+    Cada passagem e lida em separado e, para cada amostra, fica o valor que
+    aparece igual em pelo menos 2 passagens. Se so chegou numa passagem, fica
+    essa. Se chegou em varias mas sem 2 iguais, e deitada fora.
+    Devolve (amostras, numero de amostras rejeitadas).
+    """
+    copies = {}
+    for raw in raws:
+        for s in parse_samples(raw):
+            copies.setdefault(s[0], []).append(s)
+
+    out = []
+    rejected = 0
+    for k in sorted(copies):
+        best = None
+        best_n = 0
+        for c in copies[k]:
+            n = copies[k].count(c)
+            if n > best_n:
+                best = c
+                best_n = n
+        if best_n >= 2 or len(copies[k]) == 1:
+            out.append(best)
+        else:
+            rejected += 1
+    return out, rejected
 
 
 async def dump_passes(client):
-    """Pede o buffer ate MAX_PASSES vezes e junta tudo.
-
-    O BLE perde bytes espalhados, e cada byte perdido estraga uma amostra.
-    Como as perdas caem em sitios diferentes em cada envio, juntar duas
-    passagens recupera quase todas as amostras (o parser junta-as pelo
-    numero 'sample', por isso basta concatenar os bytes).
-    """
-    raw = await dump(client, stop_car=True)
+    """Pede o buffer MAX_PASSES vezes e devolve uma lista com os bytes de cada passagem."""
+    raws = [await dump(client, stop_car=True)]
     for n in range(2, MAX_PASSES + 1):
-        miss = missing_count(raw)
-        if miss is None or miss == 0:
-            break
-        print(f"  faltam {miss} amostras, a pedir outra vez ({n}/{MAX_PASSES})...")
+        print(f"  passagem {n}/{MAX_PASSES}...")
         await asyncio.sleep(0.5)
-        raw += await dump(client, stop_car=False)
-    return raw
+        raws.append(await dump(client, stop_car=False))
+    return raws
 
 
 async def run():
@@ -353,8 +392,8 @@ async def run():
     return raw
 
 
-def process(raw):
-    samples = parse_samples(raw)
+def process(raws):
+    samples, rejected = vote_samples(raws)
     if not samples:
         print("Nao encontrei amostras validas nos dados recebidos.")
         return
@@ -363,14 +402,12 @@ def process(raw):
     expected = last - first + 1
     lost = expected - len(samples)
     print(f"Amostras validas: {len(samples)} de {expected} ({first} a {last}), "
-          f"{expected * DT:.2f} s.")
-    lost_bytes = expected * SAMPLE_SIZE - len(raw)
-    if lost_bytes > 0:
-        print(f"Bytes recebidos: {len(raw)} de ~{expected * SAMPLE_SIZE} "
-              f"(perderam-se ~{lost_bytes} bytes, {100 * lost_bytes / (expected * SAMPLE_SIZE):.1f}%).")
+          f"{expected * DT:.2f} s, {len(raws)} passagens.")
+    if rejected > 0:
+        print(f"Rejeitadas {rejected} amostras por as passagens nao concordarem.")
     if lost > 0:
         print(f"Aviso: faltam {lost} amostras ({100 * lost / expected:.1f}%). "
-              f"O BLE perdeu bytes: aumenta o SEND_PAUSE_MS no telemetry.c.")
+              f"Experimenta mais passagens com -n.")
 
     stamp = datetime.now().strftime('%Y%m%d_%H%M%S')
     csv_path = f"telem_{stamp}.csv"
@@ -380,12 +417,39 @@ def process(raw):
     plot(samples, png_path)
 
 
+def parse_args():
+    import argparse
+    ap = argparse.ArgumentParser(description="Telemetria do AGV por BLE (JDY-23).")
+    modo = ap.add_mutually_exclusive_group(required=True)
+    modo.add_argument('-m', '--motors', action='store_const', dest='mode', const='motors',
+                      help="rodas (alvo e medida), bateria, position e w_car_ref")
+    modo.add_argument('-p', '--position', action='store_const', dest='mode', const='position',
+                      help="5 sensores IR normalizados, position e w_car_ref")
+    ap.add_argument('-n', '--passes', type=int, default=MAX_PASSES,
+                    help=f"quantas vezes pede o buffer (por defeito {MAX_PASSES})")
+    ap.add_argument('bin', nargs='*',
+                    help="ficheiros .bin antigos (um por passagem) para voltar a processar (sem ligar ao carro)")
+    args = ap.parse_args()
+    if args.passes < 1:
+        ap.error("-n tem de ser pelo menos 1")
+    return args
+
+
 if __name__ == "__main__":
-    # python telemetry_plot.py ficheiro.bin  -> volta a processar uma captura antiga
-    if len(sys.argv) > 1:
-        with open(sys.argv[1], 'rb') as f:
-            process(f.read())
+    args = parse_args()
+    set_mode(args.mode)
+    MAX_PASSES = args.passes
+
+    # Com .bin, volta a processar uma captura antiga
+    if args.bin:
+        raws = []
+        for path in args.bin:
+            with open(path, 'rb') as f:
+                raws.append(f.read())
+        process(raws)
         sys.exit(0)
+
+    print(f"Modo: {MODE} | passagens: {MAX_PASSES}")
 
     try:
         data = asyncio.run(run())
@@ -393,8 +457,9 @@ if __name__ == "__main__":
         data = None
         print("\nA sair...")
     if data:
-        bin_path = datetime.now().strftime('telem_%Y%m%d_%H%M%S.bin')
-        with open(bin_path, 'wb') as f:
-            f.write(data)
-        print(f"Bytes recebidos guardados em {bin_path}")
+        stamp = datetime.now().strftime('telem_%Y%m%d_%H%M%S')
+        for i, raw in enumerate(data, start=1):
+            with open(f"{stamp}_p{i}.bin", 'wb') as f:
+                f.write(raw)
+        print(f"Bytes recebidos guardados em {stamp}_p1.bin a _p{len(data)}.bin")
         process(data)

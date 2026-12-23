@@ -10,6 +10,6 @@
 
 float ramp_velocity(float v_ref);
 void ramp_reset(void);
-float select_speed(volatile float *normalizedADC);
+float select_speed(void);
 
 #endif /* SPEED_PROFILE_H_ */

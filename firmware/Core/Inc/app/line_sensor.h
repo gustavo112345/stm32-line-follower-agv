@@ -8,6 +8,7 @@
 #ifndef LINE_SENSOR_H_
 #define LINE_SENSOR_H_
 
+
 #include <stdint.h>
 #include <stdbool.h>
 
@@ -28,7 +29,11 @@ enum line_side
 	SIDE_RIGHT
 };
 
+extern bool position_valid;
+
 float update_line_position(volatile uint16_t *bufferADC, volatile float *normalizedADC);
 void line_sensor_reset(void);
+bool detect_curve(void);
+bool detect_straight(void);
 
 #endif /* LINE_SENSOR_H_ */
