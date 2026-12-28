@@ -14,8 +14,8 @@
 #define ACCEL_START 0.75f
 #define ACCEL 2.5f
 #define CYCLES_TO_SLOW 2
-#define V_CRUISE 0.90f
-#define V_SHARP_CURVE 0.7f
+#define V_CRUISE 0.70f
+#define V_SHARP_CURVE 0.70f
 
 static float v = V_START;
 static bool first_launch = true;
