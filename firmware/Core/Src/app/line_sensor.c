@@ -1,5 +1,5 @@
 /*
- * ir_array.c
+ * line_sensor.c
  *
  *  Created on: 21/10/2026
  *      Author: Gustavo
@@ -30,7 +30,7 @@ static void process_sensors(volatile uint16_t *bufferADC, volatile float *normal
 	*sum = 0.0f;
 	*weight_sum = 0.0f;
 
-	for(enum IR_sensor_array i = IR_FAR_RIGHT; i < N_SENSORS; i++)
+	for(enum IR_sensor_array i = IR_FAR_LEFT; i < N_SENSORS; i++)
 	{
 		float normalized = (MAX_ADC_READ - bufferADC[i]) / (MAX_ADC_READ - min_adc_read[i]);
 
@@ -57,8 +57,8 @@ float update_line_position(volatile uint16_t *bufferADC, volatile float *normali
         {
             switch (escape_side)
             {
-                case SIDE_RIGHT: return -MAX_POSITION;
-                case SIDE_LEFT:  return  MAX_POSITION;
+                case SIDE_LEFT:  return -MAX_POSITION;
+                case SIDE_RIGHT: return  MAX_POSITION;
                 default:         return 0.0f;
             }
         }
@@ -72,9 +72,9 @@ float update_line_position(volatile uint16_t *bufferADC, volatile float *normali
     float position = weight_sum / sum;
     prev_position = position;
 
-    curve = (normalizedADC[IR_FAR_RIGHT] > LINE_DETECT_THRESH) || (normalizedADC[IR_FAR_LEFT] > LINE_DETECT_THRESH);
-    if (position < -ESCAPE_THRESHOLD) escape_side = SIDE_RIGHT;
-    else if (position > ESCAPE_THRESHOLD) escape_side = SIDE_LEFT;
+    curve = (normalizedADC[IR_FAR_LEFT] > LINE_DETECT_THRESH) || (normalizedADC[IR_FAR_RIGHT] > LINE_DETECT_THRESH);
+    if (position < -ESCAPE_THRESHOLD) escape_side = SIDE_LEFT;
+    else if (position > ESCAPE_THRESHOLD) escape_side = SIDE_RIGHT;
 
     return position;
 }

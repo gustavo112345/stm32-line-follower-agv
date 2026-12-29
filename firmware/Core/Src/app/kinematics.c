@@ -1,5 +1,5 @@
 /*
- * cinematics.c
+ * kinematics.c
  *
  *  Created on: Nov 14, 2026
  *      Author: gusta

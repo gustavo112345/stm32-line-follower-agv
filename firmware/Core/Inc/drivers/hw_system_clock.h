@@ -1,5 +1,5 @@
 /*
- * system_clock.h
+ * hw_system_clock.h
  *
  *  Created on: Nov 14, 2026
  *      Author: gubber

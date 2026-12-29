@@ -14,11 +14,11 @@
 
 enum IR_sensor_array
 {
-	IR_FAR_RIGHT,
-	IR_RIGHT,
-	IR_CENTER,
-	IR_LEFT,
 	IR_FAR_LEFT,
+	IR_LEFT,
+	IR_CENTER,
+	IR_RIGHT,
+	IR_FAR_RIGHT,
 	N_SENSORS
 };
 

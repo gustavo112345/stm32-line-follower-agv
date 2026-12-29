@@ -25,7 +25,7 @@ float motor_staircase_test(float step, uint32_t hold_time)
 
     if (tick >= (hold_time / DT_MS))
     {
-        volt += 0.5f;
+        volt += step;
         tick = 0;
     } 
     if(volt >= 8.40f) volt = 0.0f;

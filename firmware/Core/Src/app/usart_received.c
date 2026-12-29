@@ -8,6 +8,8 @@
 #include "app/usart_received.h"
 #include "app/telemetry.h"
 
+#define SPEED_STEP 0.05f
+
 volatile uint16_t head;
 static uint16_t tail = 0;
 volatile uint8_t msg_received = 0;
@@ -42,11 +44,11 @@ void process_usart_command(void)
 		break;
 
 	case '+':
-		v_ref += 0.05f;
+		change_cruise_speed(SPEED_STEP);
 		break;
 
 	case '-':
-		v_ref -= 0.05f;
+		change_cruise_speed(-SPEED_STEP);
 		break;
 	case 't':
 		telemetry_send_start();

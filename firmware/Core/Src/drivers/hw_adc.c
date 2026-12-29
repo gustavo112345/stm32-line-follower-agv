@@ -1,5 +1,5 @@
 /*
- * adc.c
+ * hw_adc.c
  *
  *  Created on: Nov 14, 2026
  *      Author: gubber

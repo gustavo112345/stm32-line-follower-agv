@@ -23,6 +23,7 @@
 #include "app/time_base.h"
 #include "app/control.h"
 #include "app/telemetry.h"
+#include "app/speed_profile.h"
 
 #include "core_cm4.h"
 #include <stdio.h>
@@ -43,7 +44,7 @@ int main(void)
 			prevTick = tick;
 			if(!usart_tx_busy() && !telemetry_busy())
 			{
-				snprintf((char*)bufferMSG,sizeof(bufferMSG),"%d,%f,%u\n",is_Running,v_ref,bat_percent(batteryLUT,v_bat,LUT_SIZE));
+				snprintf((char*)bufferMSG,sizeof(bufferMSG),"%d,%f,%u\n",is_Running,v_cruise,bat_percent(batteryLUT,v_bat,LUT_SIZE));
 				send_message((char*)bufferMSG);
 			}
 		}

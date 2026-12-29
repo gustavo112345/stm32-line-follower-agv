@@ -1,5 +1,5 @@
 /*
- * usart.h
+ * hw_usart.h
  *
  *  Created on: Nov 14, 2026
  *      Author: gubber
