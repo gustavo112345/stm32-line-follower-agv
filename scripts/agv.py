@@ -117,28 +117,13 @@ def save_csv(samples):
 
 
 def plot(samples):
-    t = [(s[0] - samples[0][0]) % MAX_SAMPLE * DT for s in samples]
     xs, ys = odometry(samples)
-    fig, (path, wheel, line) = plt.subplots(1, 3, figsize=(16, 5))
-
-    path.plot(xs, ys)
-    path.plot(xs[0], ys[0], "go", label="início")
-    path.plot(xs[-1], ys[-1], "rs", label="fim")
-    path.set_title("Percurso (m)")
-    path.axis("equal")
-    path.legend()
-
-    wheel.plot(t, [s[1] for s in samples], label="pedida")
-    wheel.plot(t, [s[3] for s in samples], label="medida")
-    wheel.set_title("Velocidade da roda direita (rad/s)")
-    wheel.set_xlabel("Tempo (s)")
-    wheel.legend()
-
-    line.plot(t, [-s[6] for s in samples])
-    line.set_title("Erro de posição (mm)")
-    line.set_xlabel("Tempo (s)")
-
-    plt.tight_layout()
+    plt.plot(xs, ys)
+    plt.plot(xs[0], ys[0], "go", label="início")
+    plt.plot(xs[-1], ys[-1], "rs", label="fim")
+    plt.title("Percurso (m)")
+    plt.axis("equal")
+    plt.legend()
     plt.show()
 
 

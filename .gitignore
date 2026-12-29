@@ -37,7 +37,7 @@ __pycache__/
 *.pyo
 
 # Dados de telemetria gerados pelos scripts
-scripts/*.csv
+telem_*.csv
 scripts/*.png
 scripts/*.bin
 
