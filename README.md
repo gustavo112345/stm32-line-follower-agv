@@ -11,7 +11,7 @@ Projeto da cadeira de Laboratório de Sistemas da Licenciatura em Engenharia Ele
 | `firmware` | Código do microcontrolador, em C. Os periféricos estão em `Core/Src/drivers` e o controlo do carro em `Core/Src/app` |
 | `scripts` | `agv.py`, o menu para controlar o carro a partir do PC |
 | `hardware` | PCB desenhada em KiCad, com o esquemático em PDF e as vistas 3D |
-| `gravacoes` | Telemetria usada nos gráficos e tabelas do relatório |
+| `recordings` | Telemetria usada nos gráficos e tabelas do relatório |
 | `docs` | Datasheets, manuais e dados dos ensaios |
 
 ## Controlar o carro
